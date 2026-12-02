@@ -1,6 +1,6 @@
 /* Se o Asaas redirecionar o success/cancel para o site dentro de uma janela externa,
    avisa a janela principal e fecha a ponte. */
-(function bridgeBillingFromExternalWindow() {
+   (function bridgeBillingFromExternalWindow() {
     try {
         if (window.self === window.top) return;
         const params = new URLSearchParams(window.location.search);
@@ -21,6 +21,7 @@ let mx = 0, my = 0;
 let cx = 0, cy = 0;
 
 if (cursor && !prefersCoarse) {
+    document.documentElement.classList.add('has-paw-cursor');
     document.addEventListener('mousemove', e => {
         mx = e.clientX;
         my = e.clientY;
@@ -140,10 +141,20 @@ if (ariaImg && !prefersCoarse) {
 const canvas = document.getElementById('particles-canvas');
 const ctx = canvas ? canvas.getContext('2d') : null;
 
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let viewW = window.innerWidth;
+let viewH = window.innerHeight;
+
 function resizeCanvas() {
-    if (!canvas) return;
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    if (!canvas || !ctx) return;
+    viewW = window.innerWidth;
+    viewH = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(viewW * dpr);
+    canvas.height = Math.round(viewH * dpr);
+    canvas.style.width = viewW + 'px';
+    canvas.style.height = viewH + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
@@ -168,8 +179,8 @@ const particles = (canvas && ctx)
     : [];
 
 function createParticle(randomY = false) {
-    const w = canvas ? canvas.width : window.innerWidth;
-    const h = canvas ? canvas.height : window.innerHeight;
+    const w = viewW;
+    const h = viewH;
     const isStar = Math.random() < 0.38;
     return {
         kind: isStar ? 'star' : 'ember',
@@ -189,7 +200,7 @@ function createParticle(randomY = false) {
 
 function drawParticles() {
     if (!canvas || !ctx) return;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, viewW, viewH);
     
     particles.forEach(p => {
         p.phase += p.phaseSpeed;
@@ -226,14 +237,28 @@ function drawParticles() {
         ctx.fill();
         
         // Reposicionar no fundo se passar o topo ou sair demasiado do ecrã
-        if (p.y < -15 || p.x < -15 || p.x > canvas.width + 15) {
+        if (p.y < -15 || p.x < -15 || p.x > viewW + 15) {
             Object.assign(p, createParticle(false));
         }
     });
     
-    requestAnimationFrame(drawParticles);
+    particlesRaf = requestAnimationFrame(drawParticles);
 }
-if (canvas && ctx) drawParticles();
+
+let particlesRaf = 0;
+function startParticles() {
+    if (!canvas || !ctx || reduceMotion || particlesRaf) return;
+    particlesRaf = requestAnimationFrame(drawParticles);
+}
+function stopParticles() {
+    if (particlesRaf) cancelAnimationFrame(particlesRaf);
+    particlesRaf = 0;
+}
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopParticles();
+    else startParticles();
+});
+startParticles();
 
 /* ══════════════════════════════════════
    NAVBAR SCROLL (GLASSMORPHISM) + FAB
@@ -421,7 +446,10 @@ document.querySelectorAll('.stat-number').forEach((element) => {
 /* ══════════════════════════════════════
    ARIA API (auth / checkout / billing)
 ══════════════════════════════════════ */
-window.ARIA_API_BASE_URL = window.ARIA_API_BASE_URL || 'https://aria-api-xq1h.onrender.com';
+// Padrão: mesma origem. O servidor do site2 (scripts/site2_server.py) encaminha /api/* para a ARIA API.
+// Para hospedar o site2 em outro lugar, defina window.ARIA_API_BASE_URL antes deste script.
+// Local (localhost/file) usa o proxy do site2_server; no site publicado usa a API em produção.
+window.ARIA_API_BASE_URL = typeof window.ARIA_API_BASE_URL === 'string' ? window.ARIA_API_BASE_URL : ((/^(localhost|127\.0\.0\.1)?$/.test(location.hostname)) ? '' : 'https://aria-api-xq1h.onrender.com');
 const ARIA_SESSION_KEY = 'aria_session_token';
 const ARIA_PENDING_KEY = 'aria_pending_action';
 const ARIA_AUTH_BUILD = '20260913-oauth-api-callback-v1';
@@ -641,7 +669,9 @@ async function refreshAriaStats() {
 function initDynamicStats() {
     refreshAriaStats();
     if (ariaStatsRefreshTimer) clearInterval(ariaStatsRefreshTimer);
-    ariaStatsRefreshTimer = window.setInterval(refreshAriaStats, ARIA_STATS_REFRESH_MS);
+    ariaStatsRefreshTimer = window.setInterval(() => {
+        if (!document.hidden) refreshAriaStats();
+    }, ARIA_STATS_REFRESH_MS);
 }
 
 let authPopupRef = null;
@@ -771,7 +801,7 @@ function showTopToast(message) {
     if (!toast || !textEl) return;
     clearTimeout(topToastTimer);
     clearTimeout(topToastHideTimer);
-    textEl.textContent = String(message || '');
+    textEl.textContent = siteT(String(message || ''));
     toast.classList.remove('is-leaving');
     toast.classList.add('is-visible');
     toast.setAttribute('aria-hidden', 'false');
@@ -784,12 +814,13 @@ function showStatusPopup(message, options = {}) {
     const textEl = document.getElementById('statusModalText');
     const iconEl = document.getElementById('statusModalIcon');
     if (!modal || !titleEl || !textEl) return;
+    // O tom é inferido do texto original (PT) antes de traduzir a mensagem.
     const tone = options.tone || inferStatusTone(message);
     modal.classList.remove('is-success', 'is-error', 'is-warn', 'is-info');
     modal.classList.add('is-visible', `is-${tone}`);
     modal.setAttribute('aria-hidden', 'false');
-    titleEl.textContent = statusTitleFor(tone, options.title);
-    textEl.textContent = String(message || '');
+    titleEl.textContent = statusTitleFor(tone, options.title ? siteT(options.title) : '');
+    textEl.textContent = siteT(String(message || ''));
     if (iconEl) iconEl.textContent = statusIconFor(tone);
 }
 
@@ -897,9 +928,9 @@ function updateBillingCtas(state) {
         guildBtn.disabled = billingBusy;
         if (!billingBusy) {
             setButtonLoading(guildBtn, false);
-            if (!guildBtn.dataset.labelBackup) guildBtn.dataset.labelBackup = 'Assinar para servidor';
+            if (!guildBtn.dataset.labelBackup) guildBtn.dataset.labelBackup = siteT('Assinar para servidor');
             if (!guildBtn.querySelector('.btn-spinner')) {
-                guildBtn.textContent = guildBtn.dataset.labelBackup || 'Assinar para servidor';
+                guildBtn.textContent = guildBtn.dataset.labelBackup || siteT('Assinar para servidor');
             }
         }
     }
@@ -1047,7 +1078,7 @@ function showGuildInviteView(guild) {
     const name = (guild && guild.name) || 'servidor';
     if (title) title.textContent = 'Adicione a ARIA';
     if (hint) {
-        hint.textContent = `A ARIA ainda não está em “${name}”. Abra o Discord, adicione-a e volte aqui para continuar o pagamento.`;
+        hint.textContent = siteT('A ARIA ainda não está em “{name}”. Abra o Discord, adicione-a e volte aqui para continuar o pagamento.').replace('{name}', name);
     }
 }
 
@@ -1350,7 +1381,7 @@ async function celebrateCheckoutSuccess() {
 function showCheckoutActivationPending() {
     const message = document.querySelector("#checkoutFallback .checkout-modal-copy");
     if (message) {
-        message.textContent = "Pagamento recebido. Estamos liberando seu Premium — esta tela atualiza sozinha.";
+        message.textContent = siteT("Pagamento recebido. Estamos liberando seu Premium — esta tela atualiza sozinha.");
     }
 }
 
@@ -1404,8 +1435,8 @@ function openCheckoutModal(url, options = {}) {
         fallback.hidden = false;
         const message = fallback.querySelector('.checkout-modal-copy');
         const button = fallback.querySelector('button');
-        if (message) message.textContent = 'O Asaas precisa abrir o pagamento em uma janela própria por segurança.';
-        if (button) button.textContent = 'Abrir pagamento seguro';
+        if (message) message.textContent = siteT('O Asaas precisa abrir o pagamento em uma janela própria por segurança.');
+        if (button) button.textContent = siteT('Abrir pagamento seguro');
     }
     modal.classList.remove('is-success');
     modal.classList.add('is-visible');
@@ -1483,12 +1514,12 @@ async function openBillingPortal(sourceBtnId) {
             return;
         }
         const ok = window.confirm(
-            'Cancelar a renovação automática? Você continua com Premium até o fim do período já pago.'
+            siteT('Cancelar a renovação automática? Você continua com Premium até o fim do período já pago.')
         );
         if (!ok) return;
         const result = await ariaApi.cancelSubscription();
         const until = result && result.access_until;
-        let msg = 'Assinatura cancelada. A renovação automática foi desligada.';
+        let msg = siteT('Assinatura cancelada. A renovação automática foi desligada.');
         if (until) {
             try {
                 const d = new Date(until);
@@ -1625,7 +1656,7 @@ document.getElementById('checkoutOpenExternal')?.addEventListener('click', () =>
     const fallback = document.getElementById('checkoutFallback');
     if (fallback) {
         const message = fallback.querySelector('.checkout-modal-copy');
-        if (message) message.innerHTML = 'Finalize o pagamento na janela aberta.<br>Esta tela atualiza sozinha quando confirmar.';
+        if (message) message.innerHTML = `${siteT('Finalize o pagamento na janela aberta.')}<br>${siteT('Esta tela atualiza sozinha quando confirmar.')}`;
     }
 });
 
@@ -1827,3 +1858,70 @@ if (searchInput && commandsSection) {
         }
     });
 }
+
+/* ══════════════════════════════════════
+   SITE2: CATÁLOGO, NAVEGAÇÃO ATIVA E NOVOS ALVOS DA PATINHA
+══════════════════════════════════════ */
+(function setupSite2Navigation() {
+    const sectionLinks = [...document.querySelectorAll('#primaryNav a[href^="#"]')];
+    const sections = sectionLinks
+        .map((link) => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+    if (sections.length && sectionLinks.length && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            const visible = entries
+                .filter((entry) => entry.isIntersecting)
+                .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+            if (!visible) return;
+            sectionLinks.forEach((link) => {
+                link.classList.toggle('is-active', link.getAttribute('href') === `#${visible.target.id}`);
+            });
+        }, { rootMargin: '-30% 0px -58% 0px', threshold: [0.05, 0.25, 0.5] });
+        sections.forEach((section) => observer.observe(section));
+    }
+
+    document.querySelectorAll('[data-command-tab]').forEach((link) => {
+        link.addEventListener('click', () => {
+            const tab = document.querySelector(`.cmd-tab[data-target="${link.dataset.commandTab}"]`);
+            if (!tab) return;
+            window.setTimeout(() => tab.click(), 0);
+        });
+    });
+
+    if (!cursor || prefersCoarse) return;
+    const pawEllipses = document.querySelectorAll('#pawSvg ellipse');
+    document.querySelectorAll('.discord, .discord-msg, .discord-mock, .catalog-grid a, details, .final-cta, .plan-compare, .feature-story, .command-item').forEach((el) => {
+        el.addEventListener('mouseenter', () => {
+            cursor.classList.add('hover');
+            pawEllipses.forEach((node) => node.setAttribute('fill', '#FFB347'));
+        });
+        el.addEventListener('mouseleave', () => {
+            cursor.classList.remove('hover');
+            pawEllipses.forEach((node) => node.setAttribute('fill', '#FF9A6C'));
+        });
+    });
+})();
+
+// Imagem de fundo fixa: opacidade proporcional à parte da seção de Recursos visível na tela (teto 0.22)
+(function () {
+    const art = document.getElementById('featuresBgArt');
+    const section = document.getElementById('features');
+    if (!art || !section) return;
+    let queued = false;
+    function update() {
+        queued = false;
+        const rect = section.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight || 1;
+        const visible = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
+        art.style.opacity = (Math.min(1, visible / vh) * 0.22).toFixed(3); // 100% da seção = 0.22 (antes 0.16)
+    }
+    function request() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(update);
+    }
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    update();
+})();

@@ -1,280 +1,536 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARIA — Assistente inteligente para Discord</title>
-    
-    <meta name="description" content="A companhia de IA que deixa seu Discord mais vivo: conversa com contexto, utilidades, moderação e muito mais.">
-    <meta name="author" content="Ettore (46_6f_78)">
-    <meta name="theme-color" content="#F2752A">
-    
-    <link rel="icon" href="images/favicon.ico">
-
-    <meta property="og:locale" content="pt_BR">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="ARIA — Assistente inteligente para Discord">
-    <meta property="og:description" content="A companhia de IA que deixa seu Discord mais vivo: conversa com contexto, utilidades, moderação e muito mais.">
-    <meta property="og:url" content="https://ariawebpage.onrender.com/">
-    <meta property="og:site_name" content="ARIA">
-    <meta property="og:image" content="https://cdn.jsdelivr.net/gh/EttoreMatos/ARIA_webpage@main/images/banner.png">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="ARIA — Assistente inteligente para Discord">
-    <meta name="twitter:description" content="A companhia de IA que deixa seu Discord mais vivo: conversa com contexto, utilidades, moderação e muito mais.">
-    <meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/EttoreMatos/ARIA_webpage@main/images/banner.png">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Dancing+Script:wght@700&family=IBM+Plex+Mono:wght@400;600&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css?v=20261020-i18n1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add('js');</script>
+<title>ARIA — Assistente inteligente para Discord</title>
+<meta name="description" content="A companhia de IA que deixa seu Discord mais vivo: conversa com contexto, utilidades, moderação e muito mais.">
+<meta name="author" content="Ettore (46_6f_78)">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F2752A">
+<link rel="canonical" href="https://ariawebpage.onrender.com/">
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ARIA — Assistente inteligente para Discord">
+<meta property="og:description" content="A companhia de IA que deixa seu Discord mais vivo: conversa com contexto, utilidades, moderação e muito mais.">
+<meta property="og:url" content="https://ariawebpage.onrender.com/">
+<meta property="og:site_name" content="ARIA">
+<meta property="og:image" content="https://ariawebpage.onrender.com/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ARIA, a raposa assistente do Discord, em banner laranja e roxo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ARIA — Assistente inteligente para Discord">
+<meta name="twitter:description" content="A companhia de IA que deixa seu Discord mais vivo: conversa com contexto, utilidades, moderação e muito mais.">
+<meta name="twitter:image" content="https://ariawebpage.onrender.com/images/og-image.jpg">
+<meta name="twitter:image:alt" content="ARIA, a raposa assistente do Discord, em banner laranja e roxo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=site2-20261202-a2">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ARIA","applicationCategory":"CommunicationApplication","operatingSystem":"Discord","description":"Assistente de IA para Discord: conversa com contexto, utilidades, moderação, lembretes e call.","url":"https://ariawebpage.onrender.com/","inLanguage":"pt-BR","author":{"@type":"Person","name":"Ettore Bruno"},"offers":[{"@type":"Offer","name":"ARIA Free","price":"0","priceCurrency":"BRL"},{"@type":"Offer","name":"ARIA Premium","price":"19.90","priceCurrency":"BRL","description":"Assinatura mensal por usuário"},{"@type":"Offer","name":"ARIA Server","price":"49.90","priceCurrency":"BRL","description":"Assinatura mensal por servidor"}]}
+</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></symbol></svg>
 
-    <div class="top-toast" id="topToast" role="status" aria-live="polite" aria-hidden="true">
-        <span class="top-toast-text" id="topToastText"></span>
-    </div>
+<div class="top-toast" id="topToast" role="status" aria-live="polite" aria-hidden="true"><span class="top-toast-text" id="topToastText"></span></div>
+<div class="bg-blobs" aria-hidden="true"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div><div class="blob blob-4"></div><div class="blob blob-5"></div></div>
+<div class="bg-grain" aria-hidden="true"></div>
+<canvas id="particles-canvas"></canvas>
 
-    <div class="bg-blobs" aria-hidden="true">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-        <div class="blob blob-4"></div>
-        <div class="blob blob-5"></div>
-    </div>
-    <div class="bg-grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor">
+<svg viewBox="0 0 170 200" xmlns="http://www.w3.org/2000/svg" id="pawSvg">
+<path d="M85 196 C62 194 44 178 44 158 C44 138 62 124 85 124 C108 124 126 138 126 158 C126 178 108 194 85 196Z" fill="#F2752A"/>
+<ellipse cx="87" cy="160" rx="15" ry="12" fill="#FF9A6C" opacity="0.6"/>
+<ellipse cx="46" cy="102" rx="14" ry="19" fill="#F2752A" transform="rotate(-22 44 100)"/>
+<ellipse cx="72" cy="86" rx="14" ry="19" fill="#F2752A" transform="rotate(-7 70 84)"/>
+<ellipse cx="102" cy="86" rx="14" ry="19" fill="#F2752A" transform="rotate(7 100 84)"/>
+<ellipse cx="128" cy="102" rx="14" ry="19" fill="#F2752A" transform="rotate(22 126 100)"/>
+<ellipse cx="46" cy="106" rx="8" ry="10" fill="#FF9A6C" opacity="0.6" transform="rotate(-22 44 104)"/>
+<ellipse cx="72" cy="90" rx="8" ry="10" fill="#FF9A6C" opacity="0.6" transform="rotate(-7 70 88)"/>
+<ellipse cx="102" cy="90" rx="8" ry="10" fill="#FF9A6C" opacity="0.6" transform="rotate(7 100 88)"/>
+<ellipse cx="128" cy="106" rx="8" ry="10" fill="#FF9A6C" opacity="0.6" transform="rotate(22 126 104)"/>
+</svg>
+</div>
 
-    <canvas id="particles-canvas"></canvas>
+<nav id="navbar">
+<div class="container">
+<div class="nav-start">
+<div class="logo aria-name-styled">ARIA</div>
+</div>
+<div class="nav-end">
+<ul class="nav-links" id="primaryNav">
+<li><a href="#home">Início</a></li>
+<li><a href="#features">Recursos</a></li>
+<li><a href="#commands">Comandos</a></li>
+<li><a href="#pricing">Planos</a></li>
+<li><a href="https://ariawebpage.onrender.com/legal/">Jurídico</a></li>
+</ul>
+<div class="nav-auth" id="navAuthSlot">
+<button type="button" class="nav-login-btn" id="navLoginBtn">
+<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-discord"/></svg>
+<span class="nav-login-label-full">Entrar com Discord</span><span class="nav-login-label-short">Entrar</span>
+</button>
+<div class="nav-user-chip" id="navUserChip" aria-live="polite">
+<button type="button" class="nav-user-trigger" id="navUserTrigger" aria-haspopup="true" aria-expanded="false" aria-controls="navUserMenu"><img class="nav-user-avatar" id="navUserAvatar" alt="" loading="lazy" decoding="async"></button>
+<div class="nav-user-menu" id="navUserMenu" role="menu" hidden>
+<div class="nav-user-banner" id="navUserBanner" aria-hidden="true"></div>
+<div class="nav-user-header"><img class="nav-user-menu-avatar" id="navUserMenuAvatar" alt="" loading="lazy" decoding="async"></div>
+<div class="nav-user-card"><div class="nav-user-meta"><span class="nav-user-name" id="navUserName">Usuário</span><span class="nav-user-plan" id="navUserPlan">Conta</span></div></div>
+<div class="nav-user-menu-panel">
+<button type="button" class="nav-user-menu-item" id="navManagePlanBtn" role="menuitem" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Cancelar plano
+</button>
+<div class="nav-user-menu-divider" id="navManagePlanDivider" hidden></div>
+<button type="button" class="nav-user-menu-item is-danger" id="navLogoutBtn" role="menuitem">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sair
+</button>
+</div>
+</div>
+</div>
+</div>
+<button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="primaryNav"><span class="nav-toggle-bar" aria-hidden="true"></span><span class="nav-toggle-bar" aria-hidden="true"></span><span class="nav-toggle-bar" aria-hidden="true"></span></button>
+</div>
+</div>
+</nav>
+<div class="nav-backdrop" id="navBackdrop" hidden></div>
 
-    <!-- Cursor Personalizado (Patinha da ARIA) -->
-    <div class="cursor" id="cursor">
-        <svg viewBox="0 0 170 200" xmlns="http://www.w3.org/2000/svg" id="pawSvg">
-          <path d="M85 196 C62 194 44 178 44 158 C44 138 62 124 85 124 C108 124 126 138 126 158 C126 178 108 194 85 196Z" fill="#F2752A"/>
-          <ellipse cx="87"  cy="160" rx="15" ry="12"  fill="#FF9A6C" opacity="0.6"/>
-          <ellipse cx="46"  cy="102" rx="14" ry="19"  fill="#F2752A" transform="rotate(-22 44 100)"/>
-          <ellipse cx="72"  cy="86"  rx="14" ry="19"  fill="#F2752A" transform="rotate(-7 70 84)"/>
-          <ellipse cx="102" cy="86"  rx="14" ry="19"  fill="#F2752A" transform="rotate(7 100 84)"/>
-          <ellipse cx="128" cy="102" rx="14" ry="19"  fill="#F2752A" transform="rotate(22 126 100)"/>
-          <ellipse cx="46"  cy="106" rx="8"  ry="10"  fill="#FF9A6C" opacity="0.6" transform="rotate(-22 44 104)"/>
-          <ellipse cx="72"  cy="90"  rx="8"  ry="10"  fill="#FF9A6C" opacity="0.6" transform="rotate(-7 70 88)"/>
-          <ellipse cx="102" cy="90"  rx="8"  ry="10"  fill="#FF9A6C" opacity="0.6" transform="rotate(7 100 88)"/>
-          <ellipse cx="128" cy="106" rx="8"  ry="10"  fill="#FF9A6C" opacity="0.6" transform="rotate(22 126 104)"/>
-        </svg>
-    </div>
+<div class="auth-waiting" id="authWaitingOverlay" aria-hidden="true">
+<div class="auth-waiting-card"><div class="auth-doughnut" aria-hidden="true"></div><h3>Aguardando autenticação</h3><p>Conclua o login com Discord na nova aba. Esta página atualiza automaticamente.</p><button type="button" class="auth-waiting-cancel" id="authWaitingCancel">Cancelar</button></div>
+</div>
 
-    <!-- Navegação -->
-    <nav id="navbar">
-        <div class="container">
-            <div class="logo aria-name-styled">ARIA</div>
-            <div class="nav-end">
-                <ul class="nav-links" id="primaryNav">
-                    <li><a href="#home">Início</a></li>
-                    <li><a href="#features">Recursos</a></li>
-                    <li><a href="#commands">Comandos</a></li>
-                    <li><a href="#pricing">Planos</a></li>
-                    <li><a href="/legal/">Jurídico</a></li>
-                </ul>
-                <div class="nav-auth" id="navAuthSlot">
-                    <button type="button" class="nav-login-btn" id="navLoginBtn">
-                        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-                            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-                        </svg>
-                        <span class="nav-login-label-full">Entrar com Discord</span>
-                        <span class="nav-login-label-short">Entrar</span>
-                    </button>
-                    <div class="nav-user-chip" id="navUserChip" aria-live="polite">
-                        <button type="button" class="nav-user-trigger" id="navUserTrigger" aria-haspopup="true" aria-expanded="false" aria-controls="navUserMenu">
-                            <img class="nav-user-avatar" id="navUserAvatar" alt="">
-                        </button>
-                        <div class="nav-user-menu" id="navUserMenu" role="menu" hidden>
-                            <div class="nav-user-banner" id="navUserBanner" aria-hidden="true"></div>
-                            <div class="nav-user-header">
-                                <img class="nav-user-menu-avatar" id="navUserMenuAvatar" alt="">
-                            </div>
-                            <div class="nav-user-card">
-                                <div class="nav-user-meta">
-                                    <span class="nav-user-name" id="navUserName">Usuário</span>
-                                    <span class="nav-user-plan" id="navUserPlan">Conta</span>
-                                </div>
-                            </div>
-                            <div class="nav-user-menu-panel">
-                                <button type="button" class="nav-user-menu-item" id="navManagePlanBtn" role="menuitem" hidden>
-                                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <rect x="2" y="5" width="20" height="14" rx="2"/>
-                                        <path d="M2 10h20"/>
-                                    </svg>
-                                    Cancelar plano
-                                </button>
-                                <div class="nav-user-menu-divider" id="navManagePlanDivider" hidden></div>
-                                <button type="button" class="nav-user-menu-item is-danger" id="navLogoutBtn" role="menuitem">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                                        <polyline points="16 17 21 12 16 7"/>
-                                        <line x1="21" y1="12" x2="9" y2="12"/>
-                                    </svg>
-                                    Sair
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="primaryNav">
-                    <span class="nav-toggle-bar" aria-hidden="true"></span>
-                    <span class="nav-toggle-bar" aria-hidden="true"></span>
-                    <span class="nav-toggle-bar" aria-hidden="true"></span>
-                </button>
-            </div>
-        </div>
-    </nav>
-    <div class="nav-backdrop" id="navBackdrop" hidden></div>
+<div class="guild-modal" id="guildModal" aria-hidden="true">
+<div class="guild-modal-backdrop" id="guildModalBackdrop"></div>
+<div class="guild-modal-card" role="dialog" aria-modal="true" aria-labelledby="guildModalTitle">
+<button type="button" class="guild-modal-close" id="guildModalClose" aria-label="Fechar">&times;</button>
+<div class="guild-modal-view" id="guildModalPickView">
+<h3 id="guildModalTitle">Escolha o servidor</h3>
+<p class="guild-modal-hint">Selecione um servidor onde você tem permissão de administrador.</p>
+<div class="guild-balloon-grid" id="guildBalloonGrid"></div>
+<p class="guild-modal-empty" id="guildModalEmpty" hidden>Nenhum servidor com permissão de administrador encontrado.</p>
+</div>
+<div class="guild-modal-view" id="guildModalInviteView" hidden>
+<div class="auth-doughnut" aria-hidden="true"></div>
+<h3 id="guildModalInviteTitle">Adicione a ARIA</h3>
+<p class="guild-modal-hint" id="guildModalInviteHint">Abra o Discord, adicione a ARIA ao servidor escolhido e volte aqui.</p>
+<div class="guild-modal-actions"><button type="button" class="btn btn-primary" id="guildInviteAgainBtn">Abrir Discord novamente</button><button type="button" class="btn btn-secondary" id="guildInviteDoneBtn">Já adicionei</button></div>
+</div>
+</div>
+</div>
 
-    <div class="auth-waiting" id="authWaitingOverlay" aria-hidden="true">
-        <div class="auth-waiting-card">
-            <div class="auth-doughnut" aria-hidden="true"></div>
-            <h3>Aguardando autenticação</h3>
-            <p>Conclua o login com Discord na nova aba. Esta página atualiza automaticamente.</p>
-            <button type="button" class="auth-waiting-cancel" id="authWaitingCancel">Cancelar</button>
-        </div>
-    </div>
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="hero-atmosphere" aria-hidden="true">
+<div class="hero-glow hero-glow-left"></div>
+<div class="hero-glow hero-glow-right"></div>
 
-    <div class="guild-modal" id="guildModal" aria-hidden="true">
-        <div class="guild-modal-backdrop" id="guildModalBackdrop"></div>
-        <div class="guild-modal-card" role="dialog" aria-modal="true" aria-labelledby="guildModalTitle">
-            <button type="button" class="guild-modal-close" id="guildModalClose" aria-label="Fechar">&times;</button>
-            <div class="guild-modal-view" id="guildModalPickView">
-                <h3 id="guildModalTitle">Escolha o servidor</h3>
-                <p class="guild-modal-hint">Selecione um servidor onde você tem permissão de administrador.</p>
-                <div class="guild-balloon-grid" id="guildBalloonGrid"></div>
-                <p class="guild-modal-empty" id="guildModalEmpty" hidden>Nenhum servidor com permissão de administrador encontrado.</p>
-            </div>
-            <div class="guild-modal-view" id="guildModalInviteView" hidden>
-                <div class="auth-doughnut" aria-hidden="true"></div>
-                <h3 id="guildModalInviteTitle">Adicione a ARIA</h3>
-                <p class="guild-modal-hint" id="guildModalInviteHint">
-                    Abra o Discord, adicione a ARIA ao servidor escolhido e volte aqui.
-                </p>
-                <div class="guild-modal-actions">
-                    <button type="button" class="btn btn-primary" id="guildInviteAgainBtn">Abrir Discord novamente</button>
-                    <button type="button" class="btn btn-secondary" id="guildInviteDoneBtn">Já adicionei</button>
-                </div>
-            </div>
-        </div>
-    </div>
+</div>
+<div class="container">
+<div class="hero-content">
+<p class="eyebrow">A raposa que mora no seu Discord</p>
+<h1>Seu Discord ganha alma quando a <span class="aria-name-styled">ARIA</span> chega</h1>
+<p class="subtitle">
+<span class="subtitle-full">Eu converso como amiga, lembro do fio e, se você disser o tema, monto categorias, canais e cargos. Moderação, lembretes e call, tudo no mesmo lugar. 🦊💜</span>
+<span class="subtitle-short">Converso, monto o servidor e fico no chat com você 🦊💜</span>
+</p>
+<div class="cta-buttons">
+<a href="https://discord.com/oauth2/authorize?client_id=1439670009147293906&amp;permissions=5419235387371120&amp;integration_type=0&amp;scope=bot" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Adicionar ao Discord</a>
+<a href="https://discord.gg/E99uQdfCvB" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Servidor Oficial</a>
+</div>
+<p class="hero-trust"><span aria-hidden="true">✓</span> Grátis para começar · sem cartão para me adicionar</p>
+</div>
+<div class="hero-stage">
+<div class="hero-image-wrapper">
+<div class="hero-image" id="heroImage">
+<div class="hero-image-floor" aria-hidden="true"></div>
+<div class="aria-glitch" id="ariaGlitch">
+<img src="images/fullbody4-1600.webp" srcset="images/fullbody4-1000.webp 1000w, images/fullbody4-1600.webp 1600w" sizes="(max-width: 768px) 80vw, 540px" width="1600" height="2400" alt="Ilustração da ARIA: raposa laranja de moletom acenando" id="ariaImg" class="aria-glitch-base" fetchpriority="high">
+<img class="aria-glitch-layer glitch-cyan" src="images/fullbody4-1000.webp" alt="" aria-hidden="true">
+<img class="aria-glitch-layer glitch-violet" src="images/fullbody4-1000.webp" alt="" aria-hidden="true">
+<img class="aria-glitch-rgb glitch-red" src="images/fullbody4-1000.webp" alt="" aria-hidden="true">
+<img class="aria-glitch-rgb glitch-green" src="images/fullbody4-1000.webp" alt="" aria-hidden="true">
+<img class="aria-glitch-rgb glitch-blue" src="images/fullbody4-1000.webp" alt="" aria-hidden="true">
+<div class="aria-glitch-bars" aria-hidden="true"><span class="aria-glitch-bar aria-glitch-bar-red"></span><span class="aria-glitch-bar aria-glitch-bar-green"></span><span class="aria-glitch-bar aria-glitch-bar-blue"></span></div>
+</div>
+</div>
 
-    <!-- HERO SECTION -->
-    <section class="hero" id="home">
-        <div class="hero-atmosphere" aria-hidden="true">
-            <div class="hero-glow hero-glow-left"></div>
-            <div class="hero-glow hero-glow-right"></div>
-        </div>
-        <div class="container">
-            <div class="hero-content">
-                <h1>Conheça a <span class="aria-name-styled">ARIA</span></h1>
-                <p class="subtitle">
-                    <span class="subtitle-full">Sou a ARIA (Automated response &amp; Interaction Assistant), a bot de Discord que monta, modera e anima seu servidor — e ainda faço muito mais que a maioria dos bots por aí. Dá uma olhada em tudo que eu faço aí embaixo 🦊💜</span>
-                    <span class="subtitle-short">A bot que monta, modera e anima seu servidor 🦊💜</span>
-                </p>
-                <div class="cta-buttons">
-                    <a href="https://discord.com/oauth2/authorize?client_id=1439670009147293906&permissions=5419235387371120&integration_type=0&scope=bot" target="_blank" class="btn btn-primary">Adicionar ao Discord</a>
-                    <a href="https://discord.gg/E99uQdfCvB" target="_blank" class="btn btn-secondary">Servidor Oficial</a>
-                </div>
-            </div>
-            <div class="hero-image-wrapper">
-                <div class="hero-image" id="heroImage">
-                    <div class="hero-image-floor" aria-hidden="true"></div>
-                    <div class="aria-glitch" id="ariaGlitch">
-                        <img src="images/fullbody4.png" alt="Imagem da ARIA" id="ariaImg" class="aria-glitch-base">
-                        <img class="aria-glitch-layer glitch-cyan" src="images/fullbody4.png" alt="" aria-hidden="true">
-                        <img class="aria-glitch-layer glitch-violet" src="images/fullbody4.png" alt="" aria-hidden="true">
-                        <img class="aria-glitch-rgb glitch-red" src="images/fullbody4.png" alt="" aria-hidden="true">
-                        <img class="aria-glitch-rgb glitch-green" src="images/fullbody4.png" alt="" aria-hidden="true">
-                        <img class="aria-glitch-rgb glitch-blue" src="images/fullbody4.png" alt="" aria-hidden="true">
-                        <div class="aria-glitch-bars" aria-hidden="true">
-                            <span class="aria-glitch-bar aria-glitch-bar-red"></span>
-                            <span class="aria-glitch-bar aria-glitch-bar-green"></span>
-                            <span class="aria-glitch-bar aria-glitch-bar-blue"></span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <a class="hero-scroll-hint" href="#stats" id="heroScrollHint" aria-label="Desça para conhecer">
-        <span>Desça para conhecer</span>
-        <span class="hero-scroll-chevron" aria-hidden="true"></span>
-    </a>
+</div>
+</div>
+</div>
+</section>
+<a class="hero-scroll-hint" href="#stats" id="heroScrollHint" aria-label="Desça para conhecer"><span>Desça para conhecer</span><span class="hero-scroll-chevron" aria-hidden="true"></span></a>
 
-    <!-- ESTATÍSTICAS -->
-    <section class="stats section-band" id="stats">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-card reveal">
-                    <div class="stat-number" id="statServers" data-stat-key="servers">—</div>
-                    <div class="stat-label">Servidores Ativos</div>
-                </div>
-                <div class="stat-card reveal">
-                    <div class="stat-number" id="statCommands" data-stat-key="commands">—</div>
-                    <div class="stat-label">Comandos Úteis</div>
-                </div>
-                <div class="stat-card stat-card-status reveal" id="ariaStatusCard">
-                    <div class="aria-status-value" id="ariaStatusValue" role="status" aria-live="polite">
-                        <span class="aria-status-dot" aria-hidden="true"></span>
-                        <span>Carregando…</span>
-                    </div>
-                    <div class="stat-label">Status da ARIA</div>
-                </div>
-            </div>
-            <p class="stats-updated" id="statsUpdated" aria-live="polite">Atualizando dados…</p>
-        </div>
-    </section>
+<!-- MARQUEE -->
+<div class="marquee" aria-label="O que eu faço no seu servidor">
+<div class="marquee-track" aria-hidden="true">
+<div class="marquee-group">
+<span>Conversa com memória</span><span>Montagem de servidor</span><span>Moderação com confirmação</span><span>Lembretes na DM</span><span>Entro na call</span><span>XP e placar</span><span>Boas-vindas</span><span>Embeds e tickets</span>
+</div>
+<div class="marquee-group">
+<span>Conversa com memória</span><span>Montagem de servidor</span><span>Moderação com confirmação</span><span>Lembretes na DM</span><span>Entro na call</span><span>XP e placar</span><span>Boas-vindas</span><span>Embeds e tickets</span>
+</div>
+</div>
+</div>
 
-    <!-- RECURSOS -->
-    <section class="features" id="features">
-        <div class="container">
-            <h2 class="section-title">O que eu sei fazer</h2>
-            <p class="section-subtitle">Estou aqui para deixar o seu servidor mais animado, organizado e inteligente! ✨</p>
-            
-            <div class="features-grid">
-                <div class="feature-card reveal">
-                    <div class="feature-icon">💬</div>
-                    <h3>Conversas Inteligentes</h3>
-                    <p>Converso com você de forma natural e me lembro do que já conversamos. Assim, cada conversa fica mais especial e contextual.</p>
-                </div>
-                <div class="feature-card reveal">
-                    <div class="feature-icon">🛠️</div>
-                    <h3>Utilidades pro Dia a Dia</h3>
-                    <p>Lembretes, traduções, resumos de canal, embeds e dentre outras funções que ajudam no seu dia a dia no Discord</p>
-                </div>
-                <div class="feature-card reveal">
-                    <div class="feature-icon">🌐</div>
-                    <h3>Montagem de Servidor</h3>
-                    <p>Diga o tema do seu servidor e eu cuido do resto! Crio categorias, canais, cargos e organizo tudo automaticamente.</p>
-                </div>
-                <div class="feature-card reveal">
-                    <div class="feature-icon">🔒</div>
-                    <h3>Privacidade Garantida</h3>
-                    <p>Você pode consultar, proteger e apagar seu histórico, além de controlar o contexto que utilizo nas conversas.</p>
-                </div>
-                <div class="feature-card reveal">
-                    <div class="feature-icon">🎭</div>
-                    <h3>Do Seu Jeito</h3>
-                    <p>Ranking de XP, mini-jogos e até o meu próprio estilo de fala — você escolhe. Bot, todo mundo tem uma. Do seu jeito, só a ARIA.</p>
-                </div>
-                <div class="feature-card reveal">
-                    <div class="feature-icon">⚙️</div>
-                    <h3>Feita para o Discord</h3>
-                    <p>Reúno IA, ferramentas, voz, moderação e automação diretamente no Discord, sem complicar sua experiência.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- STATS -->
+<section class="stats" id="stats">
+<div class="container">
+<div class="stats-grid">
+<div class="stat-card reveal"><div class="stat-number" id="statServers" data-stat-key="servers">—</div><div class="stat-label">Servidores Ativos</div></div>
+<div class="stat-card reveal"><div class="stat-number" id="statCommands" data-stat-key="commands">—</div><div class="stat-label">Comandos Úteis</div></div>
+<div class="stat-card stat-card-status reveal" id="ariaStatusCard"><div class="aria-status-value" id="ariaStatusValue" role="status" aria-live="polite"><span class="aria-status-dot" aria-hidden="true"></span><span>Carregando…</span></div><div class="stat-label">Status da ARIA</div></div>
+</div>
+<p class="stats-updated" id="statsUpdated" aria-live="polite">Atualizando dados…</p>
+</div>
+</section>
+
+<!-- SOBRE -->
+<section class="about section-band" id="sobre" aria-labelledby="aboutTitle">
+<div class="container about-grid">
+<figure class="about-figure reveal">
+<img src="images/fullbody-1000.webp" width="1000" height="1500" alt="ARIA sentada numa biblioteca, lendo um livro" loading="lazy" decoding="async">
+</figure>
+<div class="about-copy reveal">
+<h2 class="section-title" id="aboutTitle">Quem é a ARIA</h2>
+<p>Uma raposa que fica no seu chat: converso como amiga, lembro do fio quando você permite e ajudo a organizar o servidor sem tirar ninguém do Discord.</p>
+<ul class="about-list">
+<li>Conversa com contexto, sempre com seu controle sobre o histórico</li>
+<li>Monta a estrutura do servidor por tema, com backup antes de aplicar</li>
+<li>Moderação só com confirmação, para a equipe sempre decidir</li>
+</ul>
+<div class="cta-buttons about-cta">
+<a href="https://discord.com/oauth2/authorize?client_id=1439670009147293906&amp;permissions=5419235387371120&amp;integration_type=0&amp;scope=bot" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Adicionar ao Discord</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+<img class="features-bg-art" id="featuresBgArt" src="images/face_banner-1600.webp" width="1600" height="723" alt="" aria-hidden="true" loading="lazy" decoding="async">
+<div class="container">
+<h2 class="section-title">Eu cuido da parte chata.<br>Você cuida da comunidade.</h2>
+<p class="section-subtitle">Cada recurso aparece onde a conversa acontece, dentro do Discord.</p>
+<div class="feature-stories">
+
+<article class="feature-story reveal" id="papo">
+<div class="feature-copy">
+<h3>Papo natural, com memória de verdade.</h3>
+<p>Eu entendo o que você quer dizer, retomo o fio da conversa e respondo direto, sem sermão nem cara de atendente.</p>
+<ul>
+<li>Contexto do histórico, quando você permite</li>
+<li>Tom leve e natural, em português do Brasil</li>
+</ul>
+</div>
+<div class="discord" aria-label="Prévia de conversa com a ARIA">
+<div class="discord-chrome"><span class="discord-chrome-hash" aria-hidden="true">#</span> geral</div>
+<div class="discord-body">
+<div class="discord-msg">
+<img src="https://cdn.discordapp.com/embed/avatars/2.png" alt="" class="discord-avatar" width="40" height="40" loading="lazy" decoding="async">
+<div>
+<div class="discord-head"><b style="color:#EB459E">lua</b><time>Hoje às 21:04</time></div>
+<div class="discord-text">aria o dia foi um caos e eu ainda tenho prova amanhã</div>
+</div>
+</div>
+<div class="discord-msg">
+<img src="images/avatar-128.webp" alt="" class="discord-avatar" width="40" height="40" loading="lazy" decoding="async">
+<div>
+<div class="discord-head"><b>ARIA</b><span class="discord-app">APP</span><time>Hoje às 21:04</time></div>
+<div class="discord-text">poxa, que peso… respira um segundo</div>
+</div>
+</div>
+<div class="discord-msg">
+<img src="images/avatar-128.webp" alt="" class="discord-avatar" width="40" height="40" loading="lazy" decoding="async">
+<div>
+<div class="discord-head"><b>ARIA</b><span class="discord-app">APP</span><time>Hoje às 21:04</time></div>
+<div class="discord-text">quer que eu te lembre da prova amanhã cedo? (´｡• ᵕ •｡`)</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+
+<article class="feature-story feature-story-reverse reveal" id="nivel">
+<div class="feature-copy">
+<h3>Atividade que vira motivo para voltar.</h3>
+<p>Seu progresso aparece no Discord com o mesmo formato do comando <code>/nivel</code>: campos, barra e avatar.</p>
+<ul>
+<li><code>/nivel</code> mostra XP e nível</li>
+<li><code>/placar</code> destaca o top 10</li>
+</ul>
+</div>
+<div class="discord" aria-label="Prévia do /nivel no Discord">
+<div class="discord-body">
+<div class="discord-used"><img src="https://cdn.discordapp.com/embed/avatars/1.png" alt="" loading="lazy" decoding="async"><b>você</b> usou <span class="discord-cmd-pill">/nivel</span></div>
+<div class="discord-msg">
+<img src="images/avatar-128.webp" alt="" class="discord-avatar" width="40" height="40" loading="lazy" decoding="async">
+<div>
+<div class="discord-head"><b>ARIA</b><span class="discord-app">APP</span><time>Hoje às 15:10</time></div>
+<div class="discord-embed has-thumb">
+<span class="discord-embed-bar" aria-hidden="true"></span>
+<div class="discord-embed-inner">
+<div class="discord-embed-author"><img src="images/avatar-128.webp" alt="" loading="lazy" decoding="async">Progresso</div>
+<div class="discord-embed-title">✦ Nível 12</div>
+<div class="discord-embed-desc"><span class="dc-mention is-self">@você</span></div>
+<img class="discord-embed-thumb" src="https://cdn.discordapp.com/embed/avatars/1.png" alt="" loading="lazy" decoding="async">
+<div class="discord-fields is-inline">
+<div class="discord-field"><b>XP</b><span><strong>2480</strong> / 3100</span></div>
+<div class="discord-field"><b>Nível</b><span><strong>12</strong></span></div>
+</div>
+<div class="discord-field" style="margin-top:.55rem"><b>Progresso</b><span></span><div class="discord-progress" aria-hidden="true"><i></i></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+
+<article class="feature-story reveal" id="lembrete">
+<div class="feature-copy">
+<h3>Tarefas do dia a dia, resolvidas no chat.</h3>
+<p>Peça um lembrete em linguagem natural. A ARIA mostra uma prévia e você confirma no botão <strong>Criar</strong>.</p>
+<ul>
+<li>Lembretes por conversa, sem decorar comando</li>
+<li><code>/traduzir</code>, <code>/cartao</code>, <code>/canal resumir</code> e tickets</li>
+</ul>
+</div>
+<div class="discord" aria-label="Prévia de lembrete da ARIA">
+<div class="discord-chrome"><span class="discord-chrome-hash" aria-hidden="true">#</span> geral</div>
+<div class="discord-body">
+<div class="discord-msg">
+<img src="https://cdn.discordapp.com/embed/avatars/3.png" alt="" class="discord-avatar" width="40" height="40" loading="lazy" decoding="async">
+<div>
+<div class="discord-head"><b style="color:#FEE75C">rafa</b><time>Hoje às 18:40</time></div>
+<div class="discord-text">aria me lembra amanhã às 9h de estudar, na dm</div>
+</div>
+</div>
+<div class="discord-msg">
+<img src="images/avatar-128.webp" alt="" class="discord-avatar" width="40" height="40" loading="lazy" decoding="async">
+<div>
+<div class="discord-head"><b>ARIA</b><span class="discord-app">APP</span><time>Hoje às 18:40</time></div>
+<div class="discord-text">Amanhã às 9h, na sua DM: estudar.</div>
+<div class="discord-btns"><span class="discord-btn is-ok">✓ Criar</span><span class="discord-btn">✕ Cancelar</span></div>
+</div>
+</div>
+</div>
+</div>
+</article>
+
+<article class="feature-story feature-story-reverse reveal" id="moderacao">
+<div class="feature-copy">
+<h3>Moderação com confirmação em cada ação.</h3>
+<p>Avisos, limpeza e trancamento de canal pedem confirmação antes de executar, como a equipe já faz no Discord.</p>
+<ul>
+<li><code>/aviso aplicar</code> registra advertências</li>
+<li><code>/canal trancar</code> e <code>/canal lento</code> seguram o ritmo</li>
+</ul>
+</div>
+<div class="discord" aria-label="Prévia do /aviso aplicar no Discord">
+<div class="discord-body">
+<div class="discord-used"><img src="https://cdn.discordapp.com/embed/avatars/4.png" alt="" loading="lazy" decoding="async"><b>mod</b> usou <span class="discord-cmd-pill">/aviso aplicar</span></div>
+<div class="discord-msg">
+<img src="images/avatar-128.webp" alt="" class="discord-avatar" width="40" height="40" loading="lazy" decoding="async">
+<div>
+<div class="discord-head"><b>ARIA</b><span class="discord-app">APP</span><time>Hoje às 16:02</time></div>
+<div class="discord-embed">
+<span class="discord-embed-bar is-warn" aria-hidden="true"></span>
+<div class="discord-embed-inner">
+<div class="discord-embed-title">⚠ Confirmar aviso</div>
+<div class="discord-embed-desc">Aplicar aviso em <span class="dc-mention">@membro</span>?<br>Motivo: flood no <span class="dc-mention">#geral</span></div>
+</div>
+</div>
+<div class="discord-btns"><span class="discord-btn is-ok">✓ Confirmar</span><span class="discord-btn">✕ Cancelar</span></div>
+</div>
+</div>
+</div>
+</div>
+</article>
+
+<article class="feature-story reveal" id="servidor">
+<div class="feature-copy">
+<h3>Um tema vira um servidor organizado.</h3>
+<p>Diga a ideia e a ARIA monta a estrutura. Se quiser mudar de rumo, você reverte ou restaura um backup da configuração.</p>
+<ul>
+<li><code>/servidor montar</code> cria a base por tema</li>
+<li><code>/servidor reverter</code> e <code>/servidor backup</code> deixam você no controle</li>
+</ul>
+</div>
+<div class="discord" aria-label="Prévia de /servidor montar">
+<div class="discord-body">
+<div class="discord-used"><img src="https://cdn.discordapp.com/embed/avatars/1.png" alt="" loading="lazy" decoding="async"><b>você</b> usou <span class="discord-cmd-pill">/servidor montar</span></div>
+<div class="discord-msg">
+<img src="images/avatar-128.webp" alt="" class="discord-avatar" width="40" height="40" loading="lazy" decoding="async">
+<div>
+<div class="discord-head"><b>ARIA</b><span class="discord-app">APP</span><time>Hoje às 14:32</time></div>
+<div class="discord-embed">
+<span class="discord-embed-bar" aria-hidden="true"></span>
+<div class="discord-embed-inner">
+<div class="discord-embed-author"><img src="images/avatar-128.webp" alt="" loading="lazy" decoding="async">Servidor</div>
+<div class="discord-embed-title">Proposta · Comunidade da raposa</div>
+<div class="discord-embed-desc">Categorias, canais e cargos prontos a partir do tema que você pediu.</div>
+<div class="discord-fields">
+<div class="discord-field"><b>✦ Categorias (3) ✦</b><span>• <strong>🦊 COMEÇE AQUI</strong> · 2 texto · 0 voz
+• <strong>💜 COMUNIDADE</strong> · 3 texto · 1 voz
+• <strong>🎮 JOGOS</strong> · 2 texto · 2 voz</span></div>
+</div>
+<div class="discord-footer">Backup automático antes de aplicar</div>
+</div>
+</div>
+<div class="discord-btns"><span class="discord-btn is-ok">✓ Confirmar e Aplicar</span><span class="discord-btn">✕ Cancelar</span></div>
+</div>
+</div>
+</div>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- BENTO: prévias de ferramentas no estilo do Discord -->
+<section class="bento-section" id="bento" aria-labelledby="bentoTitle">
+<div class="container">
+<h2 class="section-title" id="bentoTitle">Cada ferramenta com cara de Discord.</h2>
+<p class="section-subtitle">Sem painel externo: você vê exatamente o que a comunidade vê.</p>
+<div class="bento">
+
+<article class="bento-card bento-wide spot reveal">
+<div class="bento-copy">
+<p class="eyebrow">/cartao</p>
+<h3>Monte a embed e veja o resultado ao lado.</h3>
+<p>Preencha título, texto e cor. A prévia mostra como a mensagem vai aparecer no canal.</p>
+</div>
+<div class="bento-visual editor-split">
+<div class="editor-form" aria-hidden="true">
+<div class="editor-field"><label>Título</label><div class="editor-input">Bem-vindo ao servidor</div></div>
+<div class="editor-field"><label>Texto</label><div class="editor-input editor-textarea">Escolha seus cargos abaixo e leia as regras antes de conversar.</div></div>
+<div class="editor-field"><label>Cor</label><div class="swatches"><span class="swatch is-on" style="background:#A67BC6"></span><span class="swatch" style="background:#E8913A"></span><span class="swatch" style="background:#FEE75C"></span><span class="swatch" style="background:#57F287"></span></div></div>
+</div>
+<div class="discord editor-preview">
+<div class="discord-body">
+<div class="discord-msg">
+<img src="images/avatar-128.webp" alt="" class="discord-avatar" width="40" height="40" loading="lazy" decoding="async">
+<div>
+<div class="discord-head"><b>ARIA</b><span class="discord-app">APP</span><time>Hoje às 14:32</time></div>
+<div class="discord-embed">
+<span class="discord-embed-bar" aria-hidden="true"></span>
+<div class="discord-embed-inner">
+<div class="discord-embed-title">Bem-vindo ao servidor</div>
+<div class="discord-embed-desc">Escolha seus cargos abaixo e leia as regras antes de conversar.</div>
+</div>
+</div>
+<div class="discord-btns"><span class="discord-btn is-primary">Escolher cargos</span><span class="discord-btn is-ok">Aceitar regras</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+
+<article class="bento-card spot reveal">
+<div class="bento-copy">
+<p class="eyebrow">/placar</p>
+<h3>Quem mais aparece no chat.</h3>
+<p>Ranking de XP com medalhas, nível e a sua posição.</p>
+</div>
+<div class="bento-visual">
+<div class="discord">
+<div class="discord-body" style="padding:.7rem .8rem">
+<div class="discord-embed" style="margin:0">
+<span class="discord-embed-bar" aria-hidden="true"></span>
+<div class="discord-embed-inner">
+<div class="discord-embed-title">✦ Ranking de XP</div>
+<div class="lb-line">🥇 <strong>Lua</strong> · 4.210 XP · nv. 18</div>
+<div class="lb-line">🥈 Rafa · 3.980 XP · nv. 17</div>
+<div class="lb-line">🥉 Bia · 3.610 XP · nv. 16</div>
+<div class="lb-line">• <code>4.</code> <strong>você</strong> · 3.100 XP · nv. 15</div>
+<div class="discord-footer">Você está na posição #4</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+
+<article class="bento-card spot reveal">
+<div class="bento-copy">
+<h3>Lembretes na sua DM, no horário.</h3>
+<p>Peça no chat e a ARIA avisa em particular.</p>
+</div>
+<div class="bento-visual">
+<div class="discord">
+<div class="discord-chrome"><span class="discord-chrome-hash" aria-hidden="true">@</span> ARIA · mensagem direta</div>
+<div class="discord-body" style="padding:.7rem .8rem">
+<div class="discord-msg">
+<img src="images/avatar-128.webp" alt="" class="discord-avatar" width="40" height="40" loading="lazy" decoding="async">
+<div>
+<div class="discord-head"><b>ARIA</b><span class="discord-app">APP</span><time>09:00</time></div>
+<div class="discord-text">⏰ Lembrete: estudar. Você pediu pra eu te chamar agora.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+
+<article class="bento-card bento-wide spot reveal">
+<div class="bento-copy">
+<p class="eyebrow">/voz entrar</p>
+<h3>A ARIA entra na call com vocês.</h3>
+<p>Peça para a ARIA entrar no canal de voz. Ela sai quando você mandar.</p>
+</div>
+<div class="bento-visual">
+<div class="discord">
+<div class="discord-chrome"><span class="discord-chrome-hash" aria-hidden="true">🔊</span> Estudo com a galera</div>
+<div class="discord-body voice-body">
+<div class="voice-people" aria-hidden="true">
+<img class="is-speaking" src="https://cdn.discordapp.com/embed/avatars/1.png" alt="" loading="lazy" decoding="async">
+<img src="images/avatar-128.webp" alt="" loading="lazy" decoding="async">
+<img src="https://cdn.discordapp.com/embed/avatars/2.png" alt="" loading="lazy" decoding="async">
+<img src="https://cdn.discordapp.com/embed/avatars/3.png" alt="" loading="lazy" decoding="async">
+</div>
+<div class="voice-status"><span class="voice-dot" aria-hidden="true"></span> ARIA está na call · <em>falando agora</em></div>
+</div>
+</div>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- CATALOG -->
+<section class="catalog section-band" aria-labelledby="catalogTitle">
+<div class="container">
+<h2 class="section-title" id="catalogTitle">Encontre os comandos por categoria.</h2>
+<p class="section-subtitle">Escolha uma categoria e veja os comandos correspondentes.</p>
+<div class="catalog-grid">
+<a href="#commands" data-command-tab="tab-geral"><span>🔧</span><strong>Geral</strong><small>Informações da ARIA e do servidor</small></a>
+<a href="#commands" data-command-tab="tab-topico"><span>💬</span><strong>Tópico</strong><small>Conversas privadas comigo</small></a>
+<a href="#commands" data-command-tab="tab-historico"><span>🧠</span><strong>Histórico</strong><small>Controle do seu contexto</small></a>
+<a href="#commands" data-command-tab="tab-utilidades"><span>🛠️</span><strong>Utilidades</strong><small>Rotinas do dia a dia</small></a>
+<a href="#commands" data-command-tab="tab-diversao"><span>🎉</span><strong>Diversão</strong><small>Mini-jogos no chat</small></a>
+<a href="#commands" data-command-tab="tab-moderacao"><span>🛡️</span><strong>Moderação</strong><small>Ferramentas para a equipe</small></a>
+<a href="#commands" data-command-tab="tab-voz"><span>🎙️</span><strong>Voz</strong><small>Controles de call</small></a>
+<a href="#commands" data-command-tab="tab-economia"><span>📈</span><strong>Economia</strong><small>Níveis e placar</small></a>
+<a href="#commands" data-command-tab="tab-premium"><span>👑</span><strong>ARIA Server</strong><small>Automação da comunidade</small></a>
+</div>
+</div>
+</section>
 
     <!-- COMANDOS -->
     <section class="commands" id="commands">
         <div class="container">
-            <h2 class="section-title">Meus Comandos</h2>
-            <p class="section-subtitle">Atualizado em 19/10/2026</p>
+            <h2 class="section-title">Comandos da ARIA</h2>
+            <p class="section-subtitle">Atualizado em 02/12/2026</p>
 
             <div class="cmd-legend reveal">
                 <p class="cmd-legend-title">O que significam as etiquetas</p>
@@ -345,9 +601,9 @@
             <!-- UTILIDADES -->
             <div class="cmd-panel" id="tab-utilidades">
                 <div class="command-list">
-                    <div class="command-item reveal"><div class="cmd-icon">⏰</div><div class="cmd-body"><code>Converse com a ARIA</code> <span class="cmd-badges"><span class="cmd-badge badge-premium">ARIA Premium</span></span><p><strong>Update:</strong> peça um lembrete informando data, hora e o que será lembrado; confirme em <strong>Criar</strong> e pronto.</p></div></div>
+                    <div class="command-item reveal is-signature"><div class="cmd-icon">⏰</div><div class="cmd-body"><code>Converse com a ARIA</code> <span class="cmd-badges"><span class="cmd-badge badge-premium">ARIA Premium</span></span><p><strong>Update:</strong> peça um lembrete informando data, hora e o que será lembrado; confirme em <strong>Criar</strong> e pronto.</p></div></div>
                     <div class="command-item reveal"><div class="cmd-icon">🌍</div><div class="cmd-body"><code>/traduzir</code> <span class="cmd-badges"><span class="cmd-badge badge-premium">ARIA Premium</span></span><p>Traduz um texto</p></div></div>
-                    <div class="command-item reveal"><div class="cmd-icon">✉️</div><div class="cmd-body"><code>/cartao</code> <span class="cmd-badges"><span class="cmd-badge badge-premium">ARIA Premium</span></span><p>Cria uma embed</p></div></div>
+                    <div class="command-item reveal is-signature"><div class="cmd-icon">✉️</div><div class="cmd-body"><code>/cartao</code> <span class="cmd-badges"><span class="cmd-badge badge-premium">ARIA Premium</span></span><p>Cria uma embed</p></div></div>
                     <div class="command-item reveal"><div class="cmd-icon">🎫</div><div class="cmd-body"><code>/ticket abrir</code> <span class="cmd-badges"><span class="cmd-badge badge-premium">ARIA Premium</span></span><p>Abre um ticket</p></div></div>
                     <div class="command-item reveal"><div class="cmd-icon">📚</div><div class="cmd-body"><code>/canal resumir</code> <span class="cmd-badges"><span class="cmd-badge badge-premium">ARIA Premium</span></span><p>Resume o canal</p></div></div>
                     <div class="command-item reveal"><div class="cmd-icon">📋</div><div class="cmd-body"><code>/lembrete listar</code> <span class="cmd-badges"><span class="cmd-badge badge-premium">ARIA Premium</span></span><p>Lista seus lembretes ativos</p></div></div>
@@ -380,7 +636,7 @@
             <!-- VOZ -->
             <div class="cmd-panel" id="tab-voz">
                 <div class="command-list">
-                    <div class="command-item reveal"><div class="cmd-icon">🎙️</div><div class="cmd-body"><code>/voz entrar</code> <span class="cmd-badges"><span class="cmd-badge badge-premium">ARIA Premium</span></span><p>Entro na call</p></div></div>
+                    <div class="command-item reveal is-signature"><div class="cmd-icon">🎙️</div><div class="cmd-body"><code>/voz entrar</code> <span class="cmd-badges"><span class="cmd-badge badge-premium">ARIA Premium</span></span><p>Entro na call</p></div></div>
                     <div class="command-item reveal"><div class="cmd-icon">🔌</div><div class="cmd-body"><code>/voz sair</code> <span class="cmd-badges"><span class="cmd-badge badge-premium">ARIA Premium</span></span><p>Saio da call</p></div></div>
                 </div>
             </div>
@@ -398,9 +654,9 @@
             <!-- ARIA SERVER -->
             <div class="cmd-panel" id="tab-premium">
                 <div class="command-list">
-                    <div class="command-item reveal"><div class="cmd-icon">🌐</div><div class="cmd-body"><code>/servidor montar</code> <span class="cmd-badges"><span class="cmd-badge badge-server">ARIA Server</span><span class="cmd-badge badge-perm">Permissão: Administrador</span></span><p>Monta o servidor por tema</p></div></div>
-                    <div class="command-item reveal"><div class="cmd-icon">↩️</div><div class="cmd-body"><code>/servidor reverter</code> <span class="cmd-badges"><span class="cmd-badge badge-server">ARIA Server</span><span class="cmd-badge badge-perm">Permissão: Administrador</span></span><p>Desfaz a última config</p></div></div>
-                    <div class="command-item reveal"><div class="cmd-icon">💾</div><div class="cmd-body"><code>/servidor backup</code> <span class="cmd-badges"><span class="cmd-badge badge-server">ARIA Server</span><span class="cmd-badge badge-perm">Permissão: Administrador</span></span><p>Backup da configuração</p></div></div>
+                    <div class="command-item reveal is-signature"><div class="cmd-icon">🌐</div><div class="cmd-body"><code>/servidor montar</code> <span class="cmd-badges"><span class="cmd-badge badge-server">ARIA Server</span><span class="cmd-badge badge-perm">Permissão: Administrador</span></span><p>Monta o servidor por tema</p></div></div>
+                    <div class="command-item reveal is-signature"><div class="cmd-icon">↩️</div><div class="cmd-body"><code>/servidor reverter</code> <span class="cmd-badges"><span class="cmd-badge badge-server">ARIA Server</span><span class="cmd-badge badge-perm">Permissão: Administrador</span></span><p>Desfaz a última config</p></div></div>
+                    <div class="command-item reveal is-signature"><div class="cmd-icon">💾</div><div class="cmd-body"><code>/servidor backup</code> <span class="cmd-badges"><span class="cmd-badge badge-server">ARIA Server</span><span class="cmd-badge badge-perm">Permissão: Administrador</span></span><p>Backup da configuração</p></div></div>
                     <div class="command-item reveal"><div class="cmd-icon">📥</div><div class="cmd-body"><code>/servidor restaurar</code> <span class="cmd-badges"><span class="cmd-badge badge-server">ARIA Server</span><span class="cmd-badge badge-perm">Permissão: Administrador</span></span><p>Restaura um backup</p></div></div>
                     <div class="command-item reveal"><div class="cmd-icon">👋</div><div class="cmd-body"><code>/onboarding</code> <span class="cmd-badges"><span class="cmd-badge badge-server">ARIA Server</span><span class="cmd-badge badge-perm">Permissão: Administrador</span></span><p>Onboarding (em breve)</p></div></div>
                     <div class="command-item reveal"><div class="cmd-icon">🗂️</div><div class="cmd-body"><code>/ticket configurar</code> <span class="cmd-badges"><span class="cmd-badge badge-server">ARIA Server</span><span class="cmd-badge badge-perm">Permissão: Administrador</span></span><p>Configura o sistema de tickets</p></div></div>
@@ -413,191 +669,188 @@
 
             <!-- MENSAGEM NENHUM RESULTADO -->
             <div id="no-results" style="display: none; text-align: center; color: var(--text-muted); padding: 3rem 0;">
-                <div style="font-size: 3.5rem; margin-bottom: 1rem; opacity: 0.8;">🦊</div>
+                <img class="no-results-art" src="images/erro-320.webp" width="160" height="160" alt="ARIA com cara de confusa" loading="lazy" decoding="async">
                 <p>Ops, não achei nenhum comando com isso!</p>
             </div>
         </div>
     </section>
+<div class="commands-marquee-wrap"><div class="stats-marquee" aria-hidden="true"><div class="stats-marquee-track"><span class="stats-marquee-item">/nivel</span><span class="stats-marquee-item">/placar</span><span class="stats-marquee-item">/cartao</span><span class="stats-marquee-item">/voz entrar</span><span class="stats-marquee-item">/traduzir</span><span class="stats-marquee-item">/canal trancar</span><span class="stats-marquee-item">/canal lento</span><span class="stats-marquee-item">/aviso aplicar</span><span class="stats-marquee-item">/servidor montar</span><span class="stats-marquee-item">/servidor reverter</span><span class="stats-marquee-item">/servidor backup</span><span class="stats-marquee-item">/relembrar</span><span class="stats-marquee-item">/esquecer</span><span class="stats-marquee-item">/historico pin</span><span class="stats-marquee-item">/nivel</span><span class="stats-marquee-item">/placar</span><span class="stats-marquee-item">/cartao</span><span class="stats-marquee-item">/voz entrar</span><span class="stats-marquee-item">/traduzir</span><span class="stats-marquee-item">/canal trancar</span><span class="stats-marquee-item">/canal lento</span><span class="stats-marquee-item">/aviso aplicar</span><span class="stats-marquee-item">/servidor montar</span><span class="stats-marquee-item">/servidor reverter</span><span class="stats-marquee-item">/servidor backup</span><span class="stats-marquee-item">/relembrar</span><span class="stats-marquee-item">/esquecer</span><span class="stats-marquee-item">/historico pin</span></div></div></div>
 
-   <!-- PLANOS DE ASSINATURA -->
-    <section class="pricing" id="pricing">
-        <div class="container">
-            <h2 class="section-title">Planos de Assinatura</h2>
-            <p class="section-subtitle">Bem simples: pode testar de graça, liberar mais pra você, ou liberar tudo pro servidor inteiro.</p>
+<figure class="plans-divider reveal">
+<img src="images/banner2-1600.webp" width="1600" height="640" alt="Banner da ARIA: a raposa ao lado da logo e de um chat do Discord" loading="lazy" decoding="async">
+</figure>
 
-            <div class="pricing-grid">
-                <!-- ARIA FREE -->
-                <div class="plan-card plan-card-free reveal">
-                    <div class="plan-name">ARIA Free</div>
-                    <p class="plan-tagline">Pra me conhecer, conversar um pouco e usar o básico sem pagar nada.</p>
-                    <p class="plan-why"><strong>Pra você se…</strong> quer testar, falar comigo no dia a dia e usar XP de graça.</p>
-                    <div class="plan-price">R$&nbsp;0</div>
-                    <ul class="plan-features">
-                        <li><span><strong>6</strong> mensagens de IA por servidor — ao estourar, 72h sem IA</span></li>
-                        <li><span>Histórico de até <strong>12</strong> mensagens</span></li>
-                        <li><span>Comandos gerais, histórico básico e XP</span></li>
-                        <li><span>Sem ferramentas avançadas de servidor</span></li>
-                    </ul>
-                    <a href="https://discord.com/oauth2/authorize?client_id=1439670009147293906&permissions=5419235387371120&integration_type=0&scope=bot" target="_blank" class="btn btn-primary plan-cta">Adicionar ao Discord</a>
-                </div>
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+<div class="container">
+<h2 class="section-title">Planos de Assinatura</h2>
+<p class="section-subtitle">Comece grátis. Assine para liberar mais para você ou para o servidor inteiro.</p>
+<div class="pricing-grid">
+<div class="plan-card plan-card-free reveal">
+<p class="plan-audience">Para começar</p>
+<div class="plan-name">ARIA Free</div>
+<p class="plan-tagline">Para conhecer a ARIA, conversar um pouco e usar o básico sem pagar nada.</p>
+<p class="plan-why"><strong>Ideal se…</strong> você quer testar a ARIA e conversar no dia a dia sem pagar.</p>
+<div class="plan-price">R$&nbsp;0</div>
+<ul class="plan-features">
+<li><span><strong>6</strong> mensagens de IA por servidor — ao estourar, 72h sem IA</span></li>
+<li><span>Histórico de até <strong>12</strong> mensagens</span></li>
+<li><span>Comandos gerais, histórico básico e XP</span></li>
+<li><span>Sem ferramentas avançadas de servidor</span></li>
+</ul>
+<a href="https://discord.com/oauth2/authorize?client_id=1439670009147293906&amp;permissions=5419235387371120&amp;integration_type=0&amp;scope=bot" target="_blank" rel="noopener noreferrer" class="btn btn-primary plan-cta">Adicionar ao Discord</a>
+</div>
+<div class="plan-card featured reveal">
+<p class="plan-audience">Para você</p>
+<div class="plan-name">ARIA Premium</div>
+<p class="plan-tagline">Assinatura individual: os benefícios valem em qualquer servidor onde a ARIA estiver.</p>
+<p class="plan-why"><strong>Ideal se…</strong> você conversa bastante com a ARIA e quer utilidades e jogos sem o limite do Free.</p>
+<div class="plan-price">R$&nbsp;19,90<span class="period">/mês por usuário</span></div>
+<p class="plan-diff">Diferença do Free: IA ilimitada, memória maior, utilidades Premium e moderação. Sozinho ainda não libera as ferramentas de admin do servidor.</p>
+<ul class="plan-features">
+<li><span>Mensagens de IA <strong>ilimitadas</strong></span></li>
+<li><span>Contexto de até <strong>100</strong> mensagens</span></li>
+<li><span>Comandos de moderação</span></li>
+<li><span>Utilidades Premium (lembretes, tradução, resumos de canal, embeds, tickets, voz…)</span></li>
+<li><span>Personalização, mini-jogos e contexto ajustável</span></li>
+<li><span>Busca web e TTS mais caprichado quando der</span></li>
+<li><span>Vai com você em qualquer servidor — sem precisar de ARIA Server</span></li>
+</ul>
+<button type="button" class="btn btn-primary plan-cta" id="btnCheckoutUser" data-plan="USER_PREMIUM">Assinar Premium</button>
+<button type="button" class="btn btn-secondary plan-cta" id="btnManageBilling" hidden>Cancelar assinatura</button>
+</div>
+<div class="plan-card reveal">
+<p class="plan-audience">Para sua comunidade</p>
+<div class="plan-name">ARIA Server</div>
+<p class="plan-tagline">Assinatura da comunidade: libera o Premium para todos os membros deste servidor.</p>
+<p class="plan-why"><strong>Ideal se…</strong> a comunidade quer usar a ARIA sem limite e os admins precisam das ferramentas de automação.</p>
+<div class="plan-price">R$&nbsp;49,90<span class="period">/mês por servidor</span></div>
+<p class="plan-diff">Diferença do ARIA Premium: cobre o servidor inteiro e libera as ferramentas de admin. Se é só para você, o ARIA Premium já resolve.</p>
+<ul class="plan-features">
+<li><span>Benefícios <strong>ARIA Premium</strong> pra <strong>todos</strong> os membros</span></li>
+<li><span>IA <strong>ilimitada</strong> no servidor</span></li>
+<li><span>Ferramentas de admin e automação do servidor</span></li>
+<li><span>Montagem, backup, restauração e reversão do servidor</span></li>
+<li><span>Boas-vindas, despedidas, boost e tom do servidor</span></li>
+</ul>
+<button type="button" class="btn btn-primary plan-cta" id="btnCheckoutGuild" data-plan="SERVER_PREMIUM">Assinar para servidor</button>
+</div>
+</div>
+<p class="pricing-fineprint">Assinatura mensal via Asaas (cartão), com renovação automática. Se cancelar no site, o acesso segue até o fim do período já pago; depois volta pro ARIA Free sem apagar histórico nem configs. Se o pagamento atrasar (<em>past_due</em>), o Premium pode seguir até o fim do período atual.</p>
+<div class="plan-compare reveal" aria-label="Comparação de planos">
+<div class="compare-head"><h3>O que muda em cada plano</h3></div>
+<div class="compare-scroll"><table><thead><tr><th>Inclui</th><th>Free</th><th>Premium</th><th>Server</th></tr></thead><tbody>
+<tr><th>Comandos gerais, histórico básico e XP</th><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><th>Mensagens de IA ilimitadas</th><td>—</td><td>✓</td><td>✓</td></tr>
+<tr><th>Utilidades Premium e moderação</th><td>—</td><td>✓</td><td>✓</td></tr>
+<tr><th>Benefícios Premium para todos no servidor</th><td>—</td><td>—</td><td>✓</td></tr>
+<tr><th>Montagem, backup, restauração e reversão</th><td>—</td><td>—</td><td>✓</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</section>
 
-                <!-- ARIA PREMIUM -->
-                <div class="plan-card featured reveal">
-                    <div class="plan-name">ARIA Premium</div>
-                    <p class="plan-tagline">Assinatura individual: os benefícios vão com você em qualquer servidor onde eu estiver.</p>
-                    <p class="plan-why"><strong>Assine se…</strong> você fala bastante comigo e quer utilidades e jogos sem o limite do Free.</p>
-                    <div class="plan-price">R$&nbsp;19,90<span class="period">/mês por usuário</span></div>
-                    <p class="plan-diff">Diferença do Free: IA ilimitada, memória maior, utilidades Premium e moderação. Sozinho ainda não libera as ferramentas de admin do servidor.</p>
-                    <ul class="plan-features">
-                        <li><span>Mensagens de IA <strong>ilimitadas</strong></span></li>
-                        <li><span>Contexto de até <strong>100</strong> mensagens</span></li>
-                        <li><span>Comandos de moderação</span></li>
-                        <li><span>Utilidades Premium (lembretes, tradução, resumos de canal, embeds, tickets, voz…)</span></li>
-                        <li><span>Personalização, mini-jogos e contexto ajustável</span></li>
-                        <li><span>Busca web e TTS mais caprichado quando der</span></li>
-                        <li><span>Vai com você em qualquer servidor — sem precisar de ARIA Server</span></li>
-                    </ul>
-                    <button type="button" class="btn btn-primary plan-cta" id="btnCheckoutUser" data-plan="USER_PREMIUM">Assinar Premium</button>
-                    <button type="button" class="btn btn-secondary plan-cta" id="btnManageBilling" hidden>Cancelar assinatura</button>
-                </div>
+<!-- FAQ -->
+<section class="faq" id="faq" aria-labelledby="faqTitle">
+<div class="container">
+<h2 class="section-title" id="faqTitle">Perguntas frequentes.</h2>
+<div class="faq-list">
+<details><summary>Posso usar a ARIA sem assinar?<span>+</span></summary><p>Sim. O ARIA Free inclui 6 mensagens de IA por servidor, histórico de até 12 mensagens, comandos gerais, histórico básico e XP. Ao estourar o limite, ficam 72h sem IA.</p></details>
+<details><summary>Qual a diferença entre Premium e Server?<span>+</span></summary><p>ARIA Premium acompanha a sua conta em qualquer servidor onde eu estiver. ARIA Server libera os benefícios Premium para todos os membros de um servidor e adiciona as ferramentas de automação para administradores.</p></details>
+<details><summary>Como funciona a cobrança?<span>+</span></summary><p>A assinatura é mensal, por cartão, pelo Asaas, com renovação automática.</p></details>
+<details><summary>O que acontece se eu cancelar?<span>+</span></summary><p>O acesso segue até o fim do período já pago. Depois, a conta volta ao ARIA Free sem apagar histórico nem configurações.</p></details>
+<details><summary>E se o pagamento atrasar?<span>+</span></summary><p>Em status <em>past_due</em>, o acesso Premium pode continuar até o fim do período atual.</p></details>
+<details><summary>Como controlar meu histórico?<span>+</span></summary><p>Você pode consultar com <code>/relembrar</code>, apagar com <code>/esquecer</code> e alterar o PIN com <code>/historico pin</code>.</p></details>
+</div>
+</div>
+</section>
 
-                <!-- ARIA SERVER -->
-                <div class="plan-card reveal">
-                    <div class="plan-name">ARIA Server</div>
-                    <p class="plan-tagline">Assinatura da comunidade: libero o Premium pra todo mundo neste servidor.</p>
-                    <p class="plan-why"><strong>Assine se…</strong> quer que todos os membros me usem sem limite e que os admins tenham minhas ferramentas de automação.</p>
-                    <div class="plan-price">R$&nbsp;49,90<span class="period">/mês por servidor</span></div>
-                    <p class="plan-diff">Diferença do ARIA Premium: cobre o servidor inteiro + ferramentas de admin. Se é só pra você, o ARIA Premium já resolve.</p>
-                    <ul class="plan-features">
-                        <li><span>Benefícios <strong>ARIA Premium</strong> pra <strong>todos</strong> os membros</span></li>
-                        <li><span>IA <strong>ilimitada</strong> no servidor</span></li>
-                        <li><span>Ferramentas de admin e automação do servidor</span></li>
-                        <li><span>Montagem, backup, restauração e reversão do servidor</span></li>
-                        <li><span>Boas-vindas, despedidas, boost e tom do servidor</span></li>
-                    </ul>
-                    <button type="button" class="btn btn-primary plan-cta" id="btnCheckoutGuild" data-plan="SERVER_PREMIUM">Assinar para servidor</button>
-                </div>
-            </div>
+<!-- FINAL CTA -->
+<section class="final-cta">
+<div class="container">
+<div>
+<h2>Seu Discord não precisa de mais uma aba aberta.</h2>
+<p>Adicione a ARIA e comece pelo básico. A configuração fica no mesmo lugar em que sua comunidade já conversa.</p>
+<a href="https://discord.com/oauth2/authorize?client_id=1439670009147293906&amp;permissions=5419235387371120&amp;integration_type=0&amp;scope=bot" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Adicionar ao Discord</a>
+<small>Grátis para adicionar · sem cartão</small>
+</div>
+</div>
+</section>
 
-            <p class="pricing-fineprint">Assinatura mensal via Asaas (cartão), com renovação automática. Se cancelar no site, o acesso segue até o fim do período já pago; depois volta pro ARIA Free sem apagar histórico nem configs. Se o pagamento atrasar (<em>past_due</em>), o Premium pode seguir até o fim do período atual.</p>
-        </div>
-    </section>
+</main>
 
-    <!-- FOOTER -->
-    <footer>
-        <div class="container">
-            <div class="logo-bottom aria-name-styled">ARIA</div>
-            <p>&copy; 2026 <strong>ARIA Discord Bot</strong>.</p>
-            <p>Desenvolvida por <a href="https://discord.com/1413528635322667111">Ettore Bruno (@46_6f_78)</a></p>
-            <div class="footer-links">
-                <a href="#pricing">Planos</a>
-                <a href="/legal/#privacy">Privacidade</a>
-                <a href="/legal/#terms">Termos</a>
-                <a href="/acknowledgments/">Agradecimentos</a>
-                <a href="#home">Voltar ao topo ↑</a>
-            </div>
-            <a class="footer-discord" href="https://discord.gg/E99uQdfCvB" target="_blank" rel="noopener noreferrer" aria-label="Servidor oficial no Discord" title="Servidor oficial">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-                </svg>
-            </a>
-        </div>
-    </footer>
+<!-- FOOTER -->
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand">
+<div class="logo-bottom aria-name-styled">ARIA</div>
+<p>Uma raposa para organizar, moderar e animar o seu Discord.</p>
+<p>Desenvolvida por <a href="https://discord.com/users/1413528635322667111">Ettore Bruno (@46_6f_78)</a>.</p>
+</div>
+<div class="footer-column"><h3>Produto</h3><a href="#features">Recursos</a><a href="#commands">Comandos</a><a href="#pricing">Planos</a><a href="#faq">FAQ</a></div>
+<div class="footer-column"><h3>Comunidade</h3><a href="https://discord.gg/E99uQdfCvB" target="_blank" rel="noopener noreferrer">Servidor oficial</a><a href="https://ariawebpage.onrender.com/acknowledgments/">Agradecimentos</a><a href="#home">Voltar ao topo ↑</a></div>
+<div class="footer-column"><h3>Legal</h3><a href="https://ariawebpage.onrender.com/legal/#privacy">Privacidade</a><a href="https://ariawebpage.onrender.com/legal/#terms">Termos</a></div>
+</div>
+<p class="footer-copyright">© 2026 ARIA Discord Bot.</p>
+</footer>
 
-    <div class="status-modal" id="statusModal" aria-hidden="true">
-        <div class="status-modal-backdrop" id="statusModalBackdrop"></div>
-        <div class="status-modal-card" role="dialog" aria-modal="true" aria-labelledby="statusModalTitle">
-            <div class="status-modal-icon" id="statusModalIcon" aria-hidden="true">ℹ</div>
-            <h3 id="statusModalTitle">Aviso</h3>
-            <p id="statusModalText"></p>
-            <button type="button" class="btn btn-primary status-modal-ok" id="statusModalOk">OK</button>
-        </div>
-    </div>
+<!-- MODALS -->
+<div class="status-modal" id="statusModal" aria-hidden="true">
+<div class="status-modal-backdrop" id="statusModalBackdrop"></div>
+<div class="status-modal-card" role="dialog" aria-modal="true" aria-labelledby="statusModalTitle">
+<div class="status-modal-icon" id="statusModalIcon" aria-hidden="true">ℹ</div>
+<h3 id="statusModalTitle">Aviso</h3><p id="statusModalText"></p>
+<button type="button" class="btn btn-primary status-modal-ok" id="statusModalOk">OK</button>
+</div>
+</div>
 
-    <div class="checkout-modal" id="checkoutModal" aria-hidden="true">
-        <div class="checkout-modal-backdrop" id="checkoutModalBackdrop"></div>
-        <div class="checkout-modal-shell" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
-            <div class="checkout-modal-chrome" id="checkoutModalChrome">
-                <div class="checkout-modal-head">
-                    <div class="checkout-modal-brand">
-                        <span class="checkout-modal-brand-mark" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none">
-                                <path d="M7 10V8a5 5 0 0 1 10 0v2" />
-                                <rect x="4" y="10" width="16" height="11" rx="3" />
-                                <path d="M12 14v3" />
-                            </svg>
-                        </span>
-                        <div>
-                            <p class="checkout-modal-kicker">CHECKOUT PROTEGIDO</p>
-                            <h3 id="checkoutModalTitle">Finalizar pagamento</h3>
-                            <p class="checkout-modal-sub" id="checkoutModalSub">Assinatura segura via Asaas</p>
-                        </div>
-                    </div>
-                    <button type="button" class="checkout-modal-close" id="checkoutModalClose" aria-label="Fechar">&times;</button>
-                </div>
-                <div class="checkout-modal-frame-wrap" id="checkoutFrameWrap">
-                    <div class="checkout-modal-loader" id="checkoutLoader" aria-hidden="false">
-                        <div class="checkout-spinner" aria-hidden="true"></div>
-                        <p>Abrindo checkout…</p>
-                    </div>
-                    <iframe
-                        id="checkoutFrame"
-                        class="checkout-modal-frame"
-                        title="Checkout Asaas"
-                        allow="payment *"
-                        referrerpolicy="no-referrer-when-downgrade"
-                    ></iframe>
-                    <div class="checkout-modal-fallback" id="checkoutFallback" hidden>
-                        <div class="checkout-payment-art" aria-hidden="true">
-                            <span class="checkout-payment-art-glow"></span>
-                            <span class="checkout-payment-art-card">
-                                <span></span><span></span><span></span>
-                            </span>
-                            <span class="checkout-payment-art-lock">⌁</span>
-                        </div>
-                        <p class="checkout-modal-kicker">QUASE LÁ</p>
-                        <h4>Pagamento seguro via Asaas</h4>
-                        <p class="checkout-modal-copy">O pagamento será aberto em uma janela própria, protegida pelo Asaas.</p>
-                        <button type="button" class="btn btn-primary checkout-modal-open-btn" id="checkoutOpenExternal">
-                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <path d="M14 5h5v5M19 5l-8 8" />
-                                <path d="M19 13v4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4" />
-                            </svg>
-                            Abrir pagamento seguro
-                        </button>
-                        <div class="checkout-modal-security">
-                            <span class="checkout-security-icon">✓</span>
-                            <span>Conexão segura</span>
-                            <span class="checkout-security-separator">•</span>
-                            <span>Dados protegidos pelo Asaas</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="checkout-modal-success" id="checkoutSuccess" hidden>
-                <div class="checkout-check" id="checkoutCheck" aria-hidden="true">
-                    <svg viewBox="0 0 64 64" fill="none">
-                        <circle class="checkout-check-ring" cx="32" cy="32" r="28" />
-                        <path class="checkout-check-mark" d="M18 33.5 L28 43 L46 22" />
-                    </svg>
-                </div>
-                <h3 id="checkoutSuccessTitle">Pagamento confirmado</h3>
-                <p id="checkoutSuccessText">Sua conta agora é <strong>Premium</strong>.</p>
-                <button type="button" class="btn btn-primary" id="checkoutSuccessOk">Continuar</button>
-            </div>
-        </div>
-    </div>
+<div class="checkout-modal" id="checkoutModal" aria-hidden="true">
+<div class="checkout-modal-backdrop" id="checkoutModalBackdrop"></div>
+<div class="checkout-modal-shell" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+<div class="checkout-modal-chrome" id="checkoutModalChrome">
+<div class="checkout-modal-head">
+<div class="checkout-modal-brand">
+<span class="checkout-modal-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 10V8a5 5 0 0 1 10 0v2"/><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M12 14v3"/></svg></span>
+<div><p class="checkout-modal-kicker">CHECKOUT PROTEGIDO</p><h3 id="checkoutModalTitle">Finalizar pagamento</h3><p class="checkout-modal-sub" id="checkoutModalSub">Assinatura segura via Asaas</p></div>
+</div>
+<button type="button" class="checkout-modal-close" id="checkoutModalClose" aria-label="Fechar">&times;</button>
+</div>
+<div class="checkout-modal-frame-wrap" id="checkoutFrameWrap">
+<div class="checkout-modal-loader" id="checkoutLoader" aria-hidden="false"><div class="checkout-spinner" aria-hidden="true"></div><p>Abrindo checkout…</p></div>
+<iframe id="checkoutFrame" class="checkout-modal-frame" title="Checkout Asaas" allow="payment *" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<div class="checkout-modal-fallback" id="checkoutFallback" hidden>
+<div class="checkout-payment-art" aria-hidden="true"><span class="checkout-payment-art-glow"></span><span class="checkout-payment-art-card"><span></span><span></span><span></span></span><span class="checkout-payment-art-lock">⌁</span></div>
+<p class="checkout-modal-kicker">QUASE LÁ</p><h4>Pagamento seguro via Asaas</h4>
+<p class="checkout-modal-copy">O pagamento será aberto em uma janela própria, protegida pelo Asaas.</p>
+<button type="button" class="btn btn-primary checkout-modal-open-btn" id="checkoutOpenExternal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8"/><path d="M19 13v4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/></svg>Abrir pagamento seguro</button>
+<div class="checkout-modal-security"><span class="checkout-security-icon">✓</span><span>Conexão segura</span><span class="checkout-security-separator">•</span><span>Dados protegidos pelo Asaas</span></div>
+</div>
+</div>
+</div>
+<div class="checkout-modal-success" id="checkoutSuccess" hidden>
+<div class="checkout-check" id="checkoutCheck" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><circle class="checkout-check-ring" cx="32" cy="32" r="28"/><path class="checkout-check-mark" d="M18 33.5 L28 43 L46 22"/></svg></div>
+<h3 id="checkoutSuccessTitle">Pagamento confirmado</h3><p id="checkoutSuccessText">Sua conta agora é <strong>Premium</strong>.</p>
+<button type="button" class="btn btn-primary" id="checkoutSuccessOk">Continuar</button>
+</div>
+</div>
+</div>
 
-    <a class="discord-fab" id="discordFab" href="https://discord.gg/E99uQdfCvB" target="_blank" rel="noopener noreferrer" aria-label="Entre no nosso servidor">
-        <span class="discord-fab-label">Entre no nosso servidor</span>
-        <span class="discord-fab-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-            </svg>
-        </span>
-    </a>
+<a class="discord-fab" id="discordFab" href="https://discord.gg/E99uQdfCvB" target="_blank" rel="noopener noreferrer" aria-label="Entre no nosso servidor">
+<span class="discord-fab-label">Entre no nosso servidor</span>
+<span class="discord-fab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-discord"/></svg></span>
+</a>
 
-    <script defer src="i18n.js?v=20261020-i18n1"></script>
-    <script defer src="script.js?v=20261020-i18n1"></script>
+<script>
+/* Brilho que acompanha o cursor nos cards (inspirado nos cards de recurso do Delfus) */
+document.querySelectorAll('.spot').forEach(function (el) {
+  el.addEventListener('pointermove', function (e) {
+    var r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+});
+</script>
+<script defer src="i18n.js?v=20261202-en5"></script>
+<script defer src="script.js?v=site2-20261202-h"></script>
 </body>
 </html>
