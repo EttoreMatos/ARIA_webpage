@@ -819,7 +819,7 @@
     }
 
     function createSwitcher() {
-        const host = document.querySelector('.nav-start') || document.querySelector('.nav-end') || document.querySelector('.dc-topbar');
+        const host = document.querySelector('.nav-end') || document.querySelector('.nav-start') || document.querySelector('.dc-topbar');
         if (!host || document.getElementById('ariaLangSwitch')) return;
         const wrapper = document.createElement('div');
         wrapper.id = 'ariaLangSwitch';
@@ -835,7 +835,7 @@
                     aria-label="English (United States)" title="English (United States)" aria-pressed="false">
                 <span aria-hidden="true">🇺🇸</span><span class="sr-only">English</span>
             </button>`;
-        // Idioma fica ao lado do logo (à esquerda, depois do "ARIA")
+        // Idioma à direita, logo antes do botão de login
         if (host.classList.contains('nav-start')) host.appendChild(wrapper);
         else {
             const authSlot = host.querySelector('.nav-auth');
