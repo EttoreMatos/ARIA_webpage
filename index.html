@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=site2-20261202-b4">
+<link rel="stylesheet" href="style.css?v=site2-20261202-b8">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"ARIA","applicationCategory":"CommunicationApplication","operatingSystem":"Discord","description":"Assistente de IA para Discord: conversa com contexto, utilidades, moderação, lembretes e call.","url":"https://ariawebpage.onrender.com/","inLanguage":"pt-BR","author":{"@type":"Person","name":"Ettore Bruno"},"offers":[{"@type":"Offer","name":"ARIA Free","price":"0","priceCurrency":"BRL"},{"@type":"Offer","name":"ARIA Premium","price":"19.90","priceCurrency":"BRL","description":"Assinatura mensal por usuário"},{"@type":"Offer","name":"ARIA Server","price":"49.90","priceCurrency":"BRL","description":"Assinatura mensal por servidor"}]}
 </script>
@@ -151,7 +151,7 @@
 <div class="hero-image" id="heroImage">
 <div class="hero-image-floor" aria-hidden="true"></div>
 <div class="aria-glitch" id="ariaGlitch">
-<img src="images/fullbody4-1600.webp" srcset="images/fullbody4-1000.webp 1000w, images/fullbody4-1600.webp 1600w" sizes="(max-width: 768px) 80vw, 540px" width="1600" height="2400" alt="Ilustração da ARIA: raposa laranja de moletom acenando" id="ariaImg" class="aria-glitch-base" fetchpriority="high">
+<img src="images/fullbody4-1600.webp" sizes="(max-width: 768px) 80vw, 540px" width="1600" height="2400" alt="Ilustração da ARIA: raposa laranja de moletom acenando" id="ariaImg" class="aria-glitch-base" fetchpriority="high">
 <img class="aria-glitch-layer glitch-cyan" src="images/fullbody4-1000.webp" alt="" aria-hidden="true">
 <img class="aria-glitch-layer glitch-violet" src="images/fullbody4-1000.webp" alt="" aria-hidden="true">
 <img class="aria-glitch-rgb glitch-red" src="images/fullbody4-1000.webp" alt="" aria-hidden="true">
@@ -164,14 +164,8 @@
 </div>
 </div>
 </div>
-</section>
 <a class="hero-scroll-hint" href="#stats" id="heroScrollHint" aria-label="Desça para conhecer"><span>Desça para conhecer</span><span class="hero-scroll-chevron" aria-hidden="true"></span></a>
-
-<!-- BARRA DE VOTO (top.gg) -->
-<aside class="vote-bar reveal" aria-label="Votar no top.gg">
-<p><span class="vote-bar-star" aria-hidden="true">★</span> Gostou da ARIA? Avalie e vote nela no top.gg.</p>
-<a class="btn btn-primary vote-bar-btn" href="https://top.gg/bot/1439670009147293906" target="_blank" rel="noopener noreferrer">Votar no top.gg</a>
-</aside>
+</section>
 
 <!-- MARQUEE -->
 <div class="marquee" aria-label="O que eu faço no seu servidor">
@@ -783,6 +777,21 @@
 </div>
 </section>
 
+<!-- AVALIAÇÃO (top.gg) -->
+<section class="vote-strip-wrap reveal" aria-label="Avalie a ARIA no top.gg">
+<div class="vote-strip">
+<div class="vote-strip-main">
+<img class="vote-strip-avatar" src="images/avatar-128.webp" alt="" width="48" height="48" loading="lazy" decoding="async">
+<div class="vote-strip-copy">
+<span class="vote-strip-badge">top.gg</span>
+<h2>Se você já usou a ARIA, avalie-nos no top.gg</h2>
+<p>Cada avaliação ajuda outras pessoas a encontrarem a ARIA. Leva só um clique! 🦊</p>
+</div>
+</div>
+<a class="vote-strip-btn" href="https://top.gg/bot/1439670009147293906" target="_blank" rel="noopener noreferrer">Votar no top.gg <span aria-hidden="true">↗</span></a>
+</div>
+</section>
+
 </main>
 
 <!-- FOOTER -->
@@ -856,23 +865,20 @@ document.querySelectorAll('.spot').forEach(function (el) {
   });
 });
 </script>
-<!-- COOKIES: aviso inicial -->
-<div class="cookie-banner" id="cookieBanner" role="region" aria-label="Aviso de cookies" hidden>
-<img class="cookie-banner-avatar" src="images/avatar-128.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
-<div class="cookie-banner-copy">
-<p class="cookie-banner-title">Oi, eu sou a ARIA <span aria-hidden="true">🦊</span></p>
-<p>Uso só o armazenamento essencial: manter seu login e lembrar o idioma. Nada de rastreio nem anúncios. Pode ser assim?</p>
-<a href="legal/#privacy">Ler a privacidade</a>
+<!-- COOKIES: barra inicial (rodapé, centralizada) -->
+<div class="cookie-bar" id="cookieBanner" role="region" aria-label="Aviso de cookies" hidden>
+<div class="cookie-bar-copy">
+<p class="cookie-title">Este site usa cookies <span aria-hidden="true">🍪</span></p>
+<p class="cookie-text">Usamos só cookies essenciais: manter seu login e lembrar o idioma. Nada de rastreio nem anúncios. Pode ser assim? <a href="legal/#privacy">Ler a privacidade</a></p>
 </div>
-<div class="cookie-banner-actions">
+<div class="cookie-actions">
 <button type="button" class="btn btn-secondary" id="cookieReject">Recusar</button>
 <button type="button" class="btn btn-primary" id="cookieAccept">Aceitar</button>
 </div>
 </div>
 
-<!-- COOKIES: popup de recusa -->
-<div class="cookie-sad" id="cookieSad" role="dialog" aria-modal="true" aria-labelledby="cookieSadTitle" hidden>
-<div class="cookie-sad-card">
+<!-- COOKIES: barra de recusa (mesmo visual) -->
+<div class="cookie-bar cookie-bar-sad" id="cookieSad" role="region" aria-label="Aviso de cookies" hidden>
 <svg class="cookie-sad-art" viewBox="0 0 120 120" role="img" aria-label="Cookie triste">
 <defs><radialGradient id="cookieGrad" cx="38%" cy="32%" r="72%"><stop offset="0" stop-color="#E9B27A"/><stop offset="1" stop-color="#8B5A2B"/></radialGradient></defs>
 <circle cx="60" cy="60" r="52" fill="url(#cookieGrad)"/>
@@ -885,12 +891,15 @@ document.querySelectorAll('.spot').forEach(function (el) {
 <path d="M48 85 q12 -9 24 0" stroke="#2A1608" stroke-width="3.5" fill="none" stroke-linecap="round"/>
 <path d="M90 72 q6 10 0 14 q-6 -4 0 -14z" fill="#7EC8FF"/>
 </svg>
-<h3 id="cookieSadTitle">Os cookies ficaram tristes por serem rejeitados :(</h3>
+<div class="cookie-bar-copy">
+<p class="cookie-title" id="cookieSadTitle">Os cookies ficaram tristes por serem rejeitados :(</p>
+</div>
+<div class="cookie-actions">
 <button type="button" class="btn btn-primary" id="cookieSadOk">Eu não ligo pra eles</button>
 </div>
 </div>
 
-<script defer src="i18n.js?v=20261202-en8"></script>
-<script defer src="script.js?v=site2-20261202-i"></script>
+<script defer src="i18n.js?v=20261202-en10"></script>
+<script defer src="script.js?v=site2-20261202-j"></script>
 </body>
 </html>

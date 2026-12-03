@@ -1954,5 +1954,4 @@ if (searchInput && commandsSection) {
         sadOk.focus();
     });
     sadOk.addEventListener('click', closeSad);
-    sad.addEventListener('click', (event) => { if (event.target === sad) closeSad(); });
 })();
