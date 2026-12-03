@@ -1925,3 +1925,34 @@ if (searchInput && commandsSection) {
     window.addEventListener('resize', request);
     update();
 })();
+
+
+/* ── Cookies: aviso inicial e popup de recusa ── */
+(() => {
+    const KEY = 'aria_cookie_consent';
+    const banner = document.getElementById('cookieBanner');
+    const sad = document.getElementById('cookieSad');
+    const sadOk = document.getElementById('cookieSadOk');
+    if (!banner || !sad || !sadOk) return;
+    const read = () => { try { return localStorage.getItem(KEY); } catch (_) { return null; } };
+    const save = (value) => { try { localStorage.setItem(KEY, value); } catch (_) { /* ignore */ } };
+    const closeSad = () => {
+        sad.hidden = true;
+        document.removeEventListener('keydown', onKey);
+    };
+    const onKey = (event) => { if (event.key === 'Escape') closeSad(); };
+    if (!read()) banner.hidden = false;
+    document.getElementById('cookieAccept').addEventListener('click', () => {
+        save('accepted');
+        banner.hidden = true;
+    });
+    document.getElementById('cookieReject').addEventListener('click', () => {
+        save('rejected');
+        banner.hidden = true;
+        sad.hidden = false;
+        document.addEventListener('keydown', onKey);
+        sadOk.focus();
+    });
+    sadOk.addEventListener('click', closeSad);
+    sad.addEventListener('click', (event) => { if (event.target === sad) closeSad(); });
+})();

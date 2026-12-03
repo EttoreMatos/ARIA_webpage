@@ -295,6 +295,18 @@
         'Ilustração da ARIA: raposa laranja de moletom acenando': 'ARIA illustration: orange fox in a sweater, waving',
         'ARIA, a raposa assistente do Discord, em banner laranja e roxo': 'ARIA, the Discord assistant fox, on an orange and purple banner',
         'Pular para o conteúdo': 'Skip to content',
+        // ── Round 4: barra de voto e cookies ──
+        "Gostou da ARIA? Avalie e vote nela no top.gg.": "Enjoying ARIA? Rate it and vote for it on top.gg.",
+        "Votar no top.gg": "Vote on top.gg",
+        "Aviso de cookies": "Cookie notice",
+        "Oi, eu sou a ARIA": "Hi, I'm ARIA",
+        "Uso só o armazenamento essencial: manter seu login e lembrar o idioma. Nada de rastreio nem anúncios. Pode ser assim?": "I only use essential storage: keeping you logged in and remembering your language. No tracking or ads. Is that okay?",
+        "Ler a privacidade": "Read the privacy policy",
+        "Recusar": "Decline",
+        "Aceitar": "Accept",
+        "Os cookies ficaram tristes por serem rejeitados :(": "The cookies are sad about being rejected :(",
+        "Eu não ligo pra eles": "I don't care about them",
+        "Cookie triste": "Sad cookie",
         // ── Round 3: copy coerente, menções e seções ──
         "Papo natural, com memória de verdade.": "Natural chat, with real memory.",
         "Eu entendo o que você quer dizer, retomo o fio da conversa e respondo direto, sem sermão nem cara de atendente.": "I get what you mean, pick the thread back up and reply directly, with no lectures or customer-service vibe.",

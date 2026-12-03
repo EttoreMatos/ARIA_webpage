@@ -233,7 +233,7 @@ nav.scrolled .nav-links {
 .nav-links a:hover { color: var(--primary-light); }
 .nav-links a:hover::after { width: 100%; }
 .nav-auth {
-    order: 1;
+    order: 2;
     display: flex;
     align-items: center;
     margin-left: 0;
@@ -1977,7 +1977,7 @@ h1, h2, h3 { line-height: 1.2; }
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 .aria-lang-switch {
-    order: 2;
+    order: 1;
     display: inline-flex; align-items: center; gap: 0.2rem; padding: 0.18rem;
     border: 1px solid rgba(255,255,255,.1); border-radius: 999px;
     background: rgba(12, 8, 20, 0.32); flex: 0 0 auto;
@@ -2108,7 +2108,7 @@ h1, h2, h3 { line-height: 1.2; }
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%);
             mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%);
 }
-.plans-divider img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; display: block; }
+.plans-divider img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
 
 /* Seção Sobre (fullbody) */
 .about { position: relative; z-index: 1; padding: 6.5rem 0; }
@@ -2173,3 +2173,60 @@ h1, h2, h3 { line-height: 1.2; }
 @media (max-width: 860px) { .feature-story > .discord { max-width: none; } }
 
 .kao { white-space: nowrap; }
+
+
+/* ── Barra de voto (top.gg) ── */
+.vote-bar {
+  position: relative; z-index: 2;
+  width: min(100% - 2.4rem, 760px); margin: 2rem auto 0;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .7rem 1.1rem;
+  padding: .75rem 1.1rem; border-radius: 999px;
+  background: rgba(20,17,30,.72); border: 1px solid rgba(250,166,26,.28);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  font-size: .95rem; color: var(--text-main);
+}
+.vote-bar p { margin: 0; text-align: center; }
+.vote-bar-star { color: #FAA61A; margin-right: .2rem; }
+.vote-bar-btn { padding: .55rem 1.1rem; font-size: .9rem; }
+@media (max-width: 560px) { .vote-bar { border-radius: 20px; } }
+
+/* ── Cookies: aviso e popup de recusa ── */
+.cookie-banner[hidden], .cookie-sad[hidden] { display: none !important; }
+.cookie-banner {
+  position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 10050;
+  width: min(440px, calc(100% - 2.5rem));
+  display: flex; align-items: flex-start; gap: .9rem;
+  padding: 1rem 1.1rem; border-radius: 20px;
+  background: rgba(14,10,22,.94); border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 20px 50px rgba(0,0,0,.45);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  animation: cookieIn .45s cubic-bezier(.2,.8,.2,1);
+}
+.cookie-banner-avatar { width: 44px; height: 44px; border-radius: 50%; flex: 0 0 auto; }
+.cookie-banner-copy { flex: 1; min-width: 0; font-size: .86rem; color: var(--text-muted); line-height: 1.5; }
+.cookie-banner-title { color: var(--text-main); font-weight: 700; font-size: .95rem; margin: 0 0 .25rem; }
+.cookie-banner-copy p { margin: 0 0 .35rem; }
+.cookie-banner-copy a { color: var(--primary-light); font-size: .8rem; text-decoration: underline; text-underline-offset: 3px; }
+.cookie-banner-actions { display: flex; flex-direction: column; gap: .4rem; flex: 0 0 auto; }
+.cookie-banner-actions .btn { padding: .5rem .9rem; font-size: .82rem; }
+@media (max-width: 560px) {
+  .cookie-banner { left: .75rem; right: .75rem; bottom: .75rem; width: auto; }
+}
+@keyframes cookieIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes cookieSway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+
+.cookie-sad {
+  position: fixed; inset: 0; z-index: 10060;
+  display: flex; align-items: center; justify-content: center; padding: 1.25rem;
+  background: rgba(5,3,9,.66); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.cookie-sad-card {
+  width: min(380px, 100%); padding: 2rem 1.75rem 1.75rem; text-align: center;
+  border-radius: 26px; background: #14101d; border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 30px 80px rgba(0,0,0,.6); animation: cookieIn .4s ease;
+}
+.cookie-sad-art { display: block; width: 112px; height: 112px; margin: 0 auto 1rem; animation: cookieSway 3.2s ease-in-out infinite; }
+.cookie-sad-card h3 { font-size: 1.2rem; line-height: 1.35; margin: 0 0 1.25rem; color: var(--text-main); }
+@media (prefers-reduced-motion: reduce) {
+  .cookie-sad-art, .cookie-banner, .cookie-sad-card { animation: none; }
+}
