@@ -2226,6 +2226,106 @@ h1, h2, h3 { line-height: 1.2; }
   .vote-strip-avatar, .vote-strip-btn { transition: none; }
 }
 
+/* ── Popup de avaliação (estrelas, após adicionar a Aria) ── */
+.rating-modal {
+  position: fixed; inset: 0; z-index: 10060;
+  display: none; align-items: center; justify-content: center;
+  padding: 1.25rem;
+}
+.rating-modal.is-visible { display: flex; }
+.rating-modal-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(6, 3, 10, .72);
+  backdrop-filter: blur(8px);
+}
+.rating-modal-card {
+  position: relative; z-index: 1;
+  width: min(380px, calc(100vw - 2rem));
+  padding: 1.85rem 1.55rem 1.35rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.1);
+  background: #161018;
+  box-shadow: 0 24px 64px rgba(0,0,0,.55);
+  text-align: center;
+  animation: ratingModalIn .22s ease-out;
+}
+@keyframes ratingModalIn {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+.rating-modal-close {
+  position: absolute; top: .7rem; right: .75rem;
+  width: 34px; height: 34px; border: none; border-radius: 10px;
+  background: transparent; color: var(--text-muted); font-size: 1.35rem; line-height: 1;
+}
+.rating-modal-close:hover { color: var(--text-main); background: rgba(255,255,255,.06); }
+.rating-modal-avatar {
+  width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
+  margin: 0 auto .85rem; display: block;
+  border: 1px solid rgba(255,255,255,.12);
+}
+.rating-modal-kicker {
+  margin: 0 0 .35rem;
+  font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: #C9A27A;
+}
+.rating-modal-card h3 {
+  margin: 0 0 .45rem;
+  font-size: 1.18rem; font-weight: 650; letter-spacing: -.01em; color: var(--text-main);
+}
+.rating-modal-copy {
+  margin: 0 0 1.15rem;
+  font-size: .9rem; line-height: 1.5; color: var(--text-muted);
+}
+.rating-stars {
+  display: flex; justify-content: center; gap: .2rem;
+  margin: 0 auto .35rem;
+}
+.rating-star {
+  width: 44px; height: 44px; padding: 0; border: none; border-radius: 10px;
+  background: transparent; color: rgba(255,255,255,.22); cursor: pointer;
+  transition: color .15s ease, transform .15s ease;
+}
+.rating-star svg { width: 28px; height: 28px; display: block; margin: 0 auto; fill: currentColor; }
+.rating-star:hover,
+.rating-star.is-hot { color: #E8B24A; transform: translateY(-1px); }
+.rating-star.is-active { color: #E8B24A; }
+.rating-star:focus-visible {
+  outline: 2px solid rgba(232,178,74,.55); outline-offset: 2px;
+}
+.rating-stars-hint {
+  min-height: 1.2em; margin: 0 0 1.15rem;
+  font-size: .8rem; color: var(--text-muted);
+}
+.rating-modal-actions {
+  display: flex; flex-direction: column; align-items: stretch; gap: .55rem;
+}
+.rating-modal-actions .btn {
+  width: 100%; padding: .85rem 1.2rem; font-size: .9rem; border-radius: 12px;
+}
+.rating-modal-actions .btn:disabled {
+  opacity: .45; cursor: not-allowed; transform: none;
+}
+.rating-modal-skip {
+  border: none; background: transparent; color: var(--text-muted);
+  font-family: inherit; font-size: .86rem; font-weight: 600;
+  padding: .55rem; cursor: pointer;
+}
+.rating-modal-skip:hover { color: var(--text-main); }
+.rating-modal-topgg {
+  margin: .95rem 0 0; padding-top: .85rem;
+  border-top: 1px solid rgba(255,255,255,.08);
+  font-size: .82rem;
+}
+.rating-modal-topgg a {
+  color: #FF8FA8; text-decoration: none; font-weight: 600;
+}
+.rating-modal-topgg a:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) {
+  .rating-modal-card { animation: none; }
+  .rating-star { transition: none; }
+}
+
 /* ── Cookies: barra inferior centralizada (aviso e recusa, mesmo visual) ── */
 .cookie-bar[hidden] { display: none !important; }
 .cookie-bar {

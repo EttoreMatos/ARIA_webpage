@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=site2-20261202-b8">
+<link rel="stylesheet" href="style.css?v=site2-20261203-rating2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"ARIA","applicationCategory":"CommunicationApplication","operatingSystem":"Discord","description":"Assistente de IA para Discord: conversa com contexto, utilidades, moderação, lembretes e call.","url":"https://ariawebpage.onrender.com/","inLanguage":"pt-BR","author":{"@type":"Person","name":"Ettore Bruno"},"offers":[{"@type":"Offer","name":"ARIA Free","price":"0","priceCurrency":"BRL"},{"@type":"Offer","name":"ARIA Premium","price":"19.90","priceCurrency":"BRL","description":"Assinatura mensal por usuário"},{"@type":"Offer","name":"ARIA Server","price":"49.90","priceCurrency":"BRL","description":"Assinatura mensal por servidor"}]}
 </script>
@@ -121,6 +121,42 @@
 <p class="guild-modal-hint" id="guildModalInviteHint">Abra o Discord, adicione a ARIA ao servidor escolhido e volte aqui.</p>
 <div class="guild-modal-actions"><button type="button" class="btn btn-primary" id="guildInviteAgainBtn">Abrir Discord novamente</button><button type="button" class="btn btn-secondary" id="guildInviteDoneBtn">Já adicionei</button></div>
 </div>
+</div>
+</div>
+
+<div class="rating-modal" id="ratingModal" aria-hidden="true">
+<div class="rating-modal-backdrop" id="ratingModalBackdrop"></div>
+<div class="rating-modal-card" role="dialog" aria-modal="true" aria-labelledby="ratingModalTitle">
+<button type="button" class="rating-modal-close" id="ratingModalClose" aria-label="Fechar">&times;</button>
+<img class="rating-modal-avatar" src="images/avatar-128.webp" alt="" width="56" height="56" decoding="async">
+<p class="rating-modal-kicker">ARIA no servidor</p>
+<h3 id="ratingModalTitle">Como foi me adicionar?</h3>
+<p class="rating-modal-copy" id="ratingModalCopy">Escolha uma nota. Leva um segundo.</p>
+<div class="rating-stars" id="ratingStars" role="radiogroup" aria-label="Avaliação em estrelas">
+<button type="button" class="rating-star" data-score="1" role="radio" aria-checked="false" aria-label="1 estrela">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.7 6.1 6.6.6-5 4.4 1.5 6.5L12 16.8 6.2 20.2 7.7 13.7 2.7 9.3l6.6-.6L12 2.6z"/></svg>
+</button>
+<button type="button" class="rating-star" data-score="2" role="radio" aria-checked="false" aria-label="2 estrelas">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.7 6.1 6.6.6-5 4.4 1.5 6.5L12 16.8 6.2 20.2 7.7 13.7 2.7 9.3l6.6-.6L12 2.6z"/></svg>
+</button>
+<button type="button" class="rating-star" data-score="3" role="radio" aria-checked="false" aria-label="3 estrelas">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.7 6.1 6.6.6-5 4.4 1.5 6.5L12 16.8 6.2 20.2 7.7 13.7 2.7 9.3l6.6-.6L12 2.6z"/></svg>
+</button>
+<button type="button" class="rating-star" data-score="4" role="radio" aria-checked="false" aria-label="4 estrelas">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.7 6.1 6.6.6-5 4.4 1.5 6.5L12 16.8 6.2 20.2 7.7 13.7 2.7 9.3l6.6-.6L12 2.6z"/></svg>
+</button>
+<button type="button" class="rating-star" data-score="5" role="radio" aria-checked="false" aria-label="5 estrelas">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.7 6.1 6.6.6-5 4.4 1.5 6.5L12 16.8 6.2 20.2 7.7 13.7 2.7 9.3l6.6-.6L12 2.6z"/></svg>
+</button>
+</div>
+<p class="rating-stars-hint" id="ratingStarsHint" aria-live="polite"></p>
+<div class="rating-modal-actions">
+<button type="button" class="btn btn-primary" id="ratingSubmitBtn" disabled>Enviar</button>
+<button type="button" class="rating-modal-skip" id="ratingSkipBtn">Agora não</button>
+</div>
+<p class="rating-modal-topgg" id="ratingTopggHint" hidden>
+<a href="https://top.gg/bot/1439670009147293906" target="_blank" rel="noopener noreferrer">Avalie-nos no top.gg também <span aria-hidden="true">↗</span></a>
+</p>
 </div>
 </div>
 
@@ -784,7 +820,7 @@
 <img class="vote-strip-avatar" src="images/avatar-128.webp" alt="" width="48" height="48" loading="lazy" decoding="async">
 <div class="vote-strip-copy">
 <span class="vote-strip-badge">top.gg</span>
-<h2>Se você já usou a ARIA, avalie-nos no top.gg</h2>
+<h2>Avalie-nos no top.gg</h2>
 <p>Cada avaliação ajuda outras pessoas a encontrarem a ARIA. Leva só um clique! 🦊</p>
 </div>
 </div>
@@ -899,7 +935,7 @@ document.querySelectorAll('.spot').forEach(function (el) {
 </div>
 </div>
 
-<script defer src="i18n.js?v=20261202-en10"></script>
-<script defer src="script.js?v=site2-20261202-j"></script>
+<script defer src="i18n.js?v=20261203-rating2"></script>
+<script defer src="script.js?v=site2-20261203-rating2"></script>
 </body>
 </html>

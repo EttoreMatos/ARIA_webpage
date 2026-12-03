@@ -680,6 +680,8 @@ let billingBusy = false;
 let lastAuthSnapshot = { authenticated: false, isPremium: false };
 let cachedGuilds = [];
 let pendingInviteGuild = null;
+/** @type {'checkout' | 'invite'} */
+let guildFlowPurpose = 'checkout';
 let checkoutPollTimer = null;
 let checkoutActiveUrl = '';
 let checkoutExternalWin = null;
@@ -1076,9 +1078,12 @@ function showGuildInviteView(guild) {
     if (pick) pick.hidden = true;
     if (invite) invite.hidden = false;
     const name = (guild && guild.name) || 'servidor';
-    if (title) title.textContent = 'Adicione a ARIA';
+    if (title) title.textContent = siteT('Adicione a ARIA');
     if (hint) {
-        hint.textContent = siteT('A ARIA ainda não está em “{name}”. Abra o Discord, adicione-a e volte aqui para continuar o pagamento.').replace('{name}', name);
+        const template = guildFlowPurpose === 'invite'
+            ? 'A ARIA ainda não está em “{name}”. Abra o Discord, adicione-a e volte aqui.'
+            : 'A ARIA ainda não está em “{name}”. Abra o Discord, adicione-a e volte aqui para continuar o pagamento.';
+        hint.textContent = siteT(template).replace('{name}', name);
     }
 }
 
@@ -1122,6 +1127,10 @@ async function onGuildBalloonClick(guildId) {
     if (!guild) return;
     if (guild.aria_present) {
         setGuildModalVisible(false);
+        if (guildFlowPurpose === 'invite') {
+            showTopToast('A ARIA já está nesse servidor.');
+            return;
+        }
         await startGuildCheckout(guild.guild_id);
         return;
     }
@@ -1141,11 +1150,18 @@ async function recheckGuildAfterInvite() {
         renderGuildBalloons(guilds);
         const match = guilds.find((g) => String(g.guild_id) === String(guildId));
         if (match && match.aria_present) {
+            const purpose = guildFlowPurpose;
+            const doneGuildId = match.guild_id;
             ariaApi.setPendingGuildId('');
             pendingInviteGuild = null;
             setGuildModalVisible(false);
             setBillingBusy(false);
-            await startGuildCheckout(match.guild_id);
+            await promptSiteRatingAfterInvite(match.name || 'servidor');
+            if (purpose === 'checkout') {
+                await startGuildCheckout(doneGuildId);
+            } else {
+                showTopToast('ARIA adicionada ao servidor.');
+            }
             return;
         }
         showGuildInviteView(match || pendingInviteGuild || { guild_id: guildId, name: 'servidor' });
@@ -1194,9 +1210,13 @@ function isMobileAuthContext() {
 
 function requireLoginThen(action) {
     ariaApi.setPendingAction(action);
-    const pricing = document.getElementById('pricing');
-    if (pricing) pricing.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    showBillingBanner('Entre com Discord para continuar. Depois seguimos para o pagamento.');
+    if (action === 'invite_guild') {
+        showBillingBanner('Entre com Discord para escolher o servidor e adicionar a ARIA.');
+    } else {
+        const pricing = document.getElementById('pricing');
+        if (pricing) pricing.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showBillingBanner('Entre com Discord para continuar. Depois seguimos para o pagamento.');
+    }
     startDiscordLogin();
 }
 
@@ -1261,14 +1281,16 @@ async function startUserCheckout() {
     }
 }
 
-async function openGuildPicker() {
+async function openGuildPicker(purpose = 'checkout') {
     if (billingBusy) return;
-    setBillingBusy(true, null, 'btnCheckoutGuild');
+    guildFlowPurpose = purpose === 'invite' ? 'invite' : 'checkout';
+    const loginAction = guildFlowPurpose === 'invite' ? 'invite_guild' : 'checkout_guild';
+    setBillingBusy(true, null, guildFlowPurpose === 'checkout' ? 'btnCheckoutGuild' : null);
     try {
         const me = await ariaApi.me();
         if (!me.authenticated) {
             setBillingBusy(false);
-            requireLoginThen('checkout_guild');
+            requireLoginThen(loginAction);
             return;
         }
         const data = await ariaApi.guilds();
@@ -1276,6 +1298,20 @@ async function openGuildPicker() {
         if (!manageable.length) {
             showBillingBanner('Nenhum servidor com permissão de administrador encontrado.');
             return;
+        }
+        const title = document.getElementById('guildModalTitle');
+        const pickHint = document.querySelector('#guildModalPickView .guild-modal-hint');
+        if (title) {
+            title.textContent = siteT(
+                guildFlowPurpose === 'invite' ? 'Onde adicionar a ARIA?' : 'Escolha o servidor'
+            );
+        }
+        if (pickHint) {
+            pickHint.textContent = siteT(
+                guildFlowPurpose === 'invite'
+                    ? 'Escolha um servidor em que você é administrador para adicionar a ARIA.'
+                    : 'Selecione um servidor onde você tem permissão de administrador.'
+            );
         }
         renderGuildBalloons(manageable);
         showGuildPickView();
@@ -1285,7 +1321,7 @@ async function openGuildPicker() {
         const msg = String(err && err.message ? err.message : err);
         if (/401|unauthor|não autentic|not authenticated|login/i.test(msg)) {
             ariaApi.setToken('');
-            requireLoginThen('checkout_guild');
+            requireLoginThen(loginAction);
             return;
         }
         showBillingBanner(friendlyBillingError(err, 'Falha ao listar servidores.'));
@@ -1550,7 +1586,12 @@ async function resumePendingAction() {
     }
     if (action === 'checkout_guild') {
         showBillingBanner('Login concluído. Escolha o servidor para assinar.');
-        await openGuildPicker();
+        await openGuildPicker('checkout');
+        return;
+    }
+    if (action === 'invite_guild') {
+        showBillingBanner('Login concluído. Escolha o servidor para adicionar a ARIA.');
+        await openGuildPicker('invite');
         return;
     }
     ariaApi.setPendingAction('');
@@ -1926,6 +1967,172 @@ if (searchInput && commandsSection) {
     update();
 })();
 
+
+/* ── Popup de estrelas (após login + adicionar a Aria) ── */
+const SITE_RATING_KEY = 'aria_site_rating';
+const RATING_HINTS = {
+    1: 'Péssimo',
+    2: 'Ruim',
+    3: 'Ok',
+    4: 'Bom',
+    5: 'Excelente',
+};
+let ratingSelectedScore = 0;
+let ratingBusy = false;
+let ratingResolve = null;
+
+function readStoredSiteRating() {
+    try {
+        const score = Number(localStorage.getItem(SITE_RATING_KEY));
+        return Number.isInteger(score) && score >= 1 && score <= 5 ? score : null;
+    } catch (_) {
+        return null;
+    }
+}
+
+function saveStoredSiteRating(score) {
+    try { localStorage.setItem(SITE_RATING_KEY, String(score)); } catch (_) { /* ignore */ }
+}
+
+function setRatingStarsVisual(score, hoverScore = 0) {
+    const hot = hoverScore || score;
+    document.querySelectorAll('#ratingStars .rating-star').forEach((btn) => {
+        const value = Number(btn.dataset.score);
+        const active = value <= score;
+        const lit = value <= hot;
+        btn.classList.toggle('is-active', active);
+        btn.classList.toggle('is-hot', lit);
+        btn.setAttribute('aria-checked', value === score ? 'true' : 'false');
+    });
+    const hint = document.getElementById('ratingStarsHint');
+    if (hint) {
+        const label = RATING_HINTS[hoverScore || score];
+        hint.textContent = label ? siteT(label) : '';
+    }
+    const submit = document.getElementById('ratingSubmitBtn');
+    if (submit) submit.disabled = !(score >= 1 && score <= 5) || ratingBusy;
+}
+
+function setRatingModalVisible(visible) {
+    const modal = document.getElementById('ratingModal');
+    if (!modal) return;
+    modal.classList.toggle('is-visible', !!visible);
+    modal.setAttribute('aria-hidden', visible ? 'false' : 'true');
+    document.body.style.overflow = visible ? 'hidden' : '';
+}
+
+function finishRatingPrompt() {
+    setRatingModalVisible(false);
+    const resolve = ratingResolve;
+    ratingResolve = null;
+    if (resolve) resolve();
+}
+
+function promptSiteRatingAfterInvite(guildName) {
+    if (!document.getElementById('ratingModal')) return Promise.resolve();
+    if (readStoredSiteRating() != null) return Promise.resolve();
+
+    ratingSelectedScore = 0;
+    ratingBusy = false;
+    setRatingStarsVisual(0);
+    const copy = document.getElementById('ratingModalCopy');
+    if (copy) {
+        copy.textContent = siteT('A Aria entrou em “{name}”. Como foi a experiência?')
+            .replace('{name}', guildName || 'servidor');
+    }
+    const topgg = document.getElementById('ratingTopggHint');
+    if (topgg) topgg.hidden = true;
+    const submit = document.getElementById('ratingSubmitBtn');
+    if (submit) {
+        submit.disabled = true;
+        submit.textContent = siteT('Enviar');
+    }
+    setRatingModalVisible(true);
+
+    return new Promise((resolve) => {
+        ratingResolve = resolve;
+    });
+}
+
+(() => {
+    const modal = document.getElementById('ratingModal');
+    const stars = document.getElementById('ratingStars');
+    if (!modal || !stars) return;
+
+    stars.addEventListener('mouseover', (event) => {
+        const btn = event.target.closest('.rating-star');
+        if (!btn || ratingBusy) return;
+        setRatingStarsVisual(ratingSelectedScore, Number(btn.dataset.score));
+    });
+    stars.addEventListener('mouseleave', () => {
+        if (ratingBusy) return;
+        setRatingStarsVisual(ratingSelectedScore);
+    });
+    stars.addEventListener('click', (event) => {
+        const btn = event.target.closest('.rating-star');
+        if (!btn || ratingBusy) return;
+        ratingSelectedScore = Number(btn.dataset.score);
+        setRatingStarsVisual(ratingSelectedScore);
+    });
+
+    document.getElementById('ratingSkipBtn')?.addEventListener('click', () => {
+        if (ratingBusy) return;
+        finishRatingPrompt();
+    });
+    document.getElementById('ratingModalClose')?.addEventListener('click', () => {
+        if (ratingBusy) return;
+        finishRatingPrompt();
+    });
+    document.getElementById('ratingModalBackdrop')?.addEventListener('click', () => {
+        if (ratingBusy) return;
+        finishRatingPrompt();
+    });
+
+    document.getElementById('ratingSubmitBtn')?.addEventListener('click', async () => {
+        if (ratingBusy || ratingSelectedScore < 1 || ratingSelectedScore > 5) return;
+        ratingBusy = true;
+        setRatingStarsVisual(ratingSelectedScore);
+        const submit = document.getElementById('ratingSubmitBtn');
+        if (submit) {
+            submit.disabled = true;
+            submit.textContent = siteT('Enviando…');
+        }
+        try {
+            await ariaApi.request('/api/site-rating', {
+                method: 'POST',
+                body: JSON.stringify({ score: ratingSelectedScore }),
+            });
+            saveStoredSiteRating(ratingSelectedScore);
+            ratingBusy = false;
+            const copy = document.getElementById('ratingModalCopy');
+            if (copy) copy.textContent = siteT('Obrigada pela nota!');
+            const topgg = document.getElementById('ratingTopggHint');
+            if (topgg) topgg.hidden = false;
+            if (submit) {
+                submit.disabled = true;
+                submit.textContent = siteT('Pronto');
+            }
+            setTimeout(() => finishRatingPrompt(), 1400);
+        } catch (_) {
+            ratingBusy = false;
+            if (submit) {
+                submit.disabled = false;
+                submit.textContent = siteT('Enviar');
+            }
+            showTopToast('Não deu pra enviar a nota agora. Tenta de novo em instantes.');
+            setRatingStarsVisual(ratingSelectedScore);
+        }
+    });
+})();
+
+/* Logged-in “Adicionar ao Discord” → picker + rating; logged-out keeps the invite link. */
+document.querySelectorAll('a.btn[href*="oauth2/authorize"]').forEach((link) => {
+    link.addEventListener('click', async (event) => {
+        if (!lastAuthSnapshot.authenticated) return;
+        event.preventDefault();
+        await openGuildPicker('invite');
+    });
+});
 
 /* ── Cookies: aviso inicial e popup de recusa ── */
 (() => {
