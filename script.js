@@ -455,7 +455,7 @@ const ARIA_PENDING_KEY = 'aria_pending_action';
 const ARIA_AUTH_BUILD = '20260913-oauth-api-callback-v1';
 const ARIA_PENDING_GUILD_KEY = 'aria_pending_guild_id';
 const ARIA_BOT_CLIENT_ID = '1439670009147293906';
-const ARIA_BOT_PERMISSIONS = '5419235387371248';
+const ARIA_BOT_PERMISSIONS = '5419304106847984';
 const ARIA_AUTH_MSG = 'aria-auth';
 const authStore = (() => {
     try { return window.localStorage; } catch (_) { /* ignore */ }
