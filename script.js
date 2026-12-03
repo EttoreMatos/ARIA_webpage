@@ -455,7 +455,7 @@ const ARIA_PENDING_KEY = 'aria_pending_action';
 const ARIA_AUTH_BUILD = '20260913-oauth-api-callback-v1';
 const ARIA_PENDING_GUILD_KEY = 'aria_pending_guild_id';
 const ARIA_BOT_CLIENT_ID = '1439670009147293906';
-const ARIA_BOT_PERMISSIONS = '5419235387371120';
+const ARIA_BOT_PERMISSIONS = '5419235387371248';
 const ARIA_AUTH_MSG = 'aria-auth';
 const authStore = (() => {
     try { return window.localStorage; } catch (_) { /* ignore */ }
@@ -1145,10 +1145,16 @@ async function recheckGuildAfterInvite() {
     if (!guildId || billingBusy) return;
     setBillingBusy(true, null, 'guildInviteDoneBtn');
     try {
-        const data = await ariaApi.guilds();
-        const guilds = (data.guilds || []).filter((g) => g.can_manage);
-        renderGuildBalloons(guilds);
-        const match = guilds.find((g) => String(g.guild_id) === String(guildId));
+        let match = null;
+        for (let attempt = 0; attempt < 6; attempt += 1) {
+            const data = await ariaApi.guilds();
+            const guilds = (data.guilds || []).filter((g) => g.can_manage);
+            renderGuildBalloons(guilds);
+            match = guilds.find((g) => String(g.guild_id) === String(guildId)) || null;
+            if (match && match.aria_present) break;
+            match = null;
+            if (attempt < 5) await new Promise((resolve) => setTimeout(resolve, 2000));
+        }
         if (match && match.aria_present) {
             const purpose = guildFlowPurpose;
             const doneGuildId = match.guild_id;
@@ -1980,6 +1986,7 @@ const RATING_HINTS = {
 let ratingSelectedScore = 0;
 let ratingBusy = false;
 let ratingResolve = null;
+let ratingGuildName = '';
 
 function readStoredSiteRating() {
     try {
@@ -2034,6 +2041,7 @@ function promptSiteRatingAfterInvite(guildName) {
 
     ratingSelectedScore = 0;
     ratingBusy = false;
+    ratingGuildName = guildName || '';
     setRatingStarsVisual(0);
     const copy = document.getElementById('ratingModalCopy');
     if (copy) {
@@ -2100,7 +2108,10 @@ function promptSiteRatingAfterInvite(guildName) {
         try {
             await ariaApi.request('/api/site-rating', {
                 method: 'POST',
-                body: JSON.stringify({ score: ratingSelectedScore }),
+                body: JSON.stringify({
+                    score: ratingSelectedScore,
+                    guild_name: ratingGuildName || undefined,
+                }),
             });
             saveStoredSiteRating(ratingSelectedScore);
             ratingBusy = false;
@@ -2125,10 +2136,9 @@ function promptSiteRatingAfterInvite(guildName) {
     });
 })();
 
-/* Logged-in “Adicionar ao Discord” → picker + rating; logged-out keeps the invite link. */
+/* Adicionar ao Discord sempre pede login antes de abrir o convite. */
 document.querySelectorAll('a.btn[href*="oauth2/authorize"]').forEach((link) => {
     link.addEventListener('click', async (event) => {
-        if (!lastAuthSnapshot.authenticated) return;
         event.preventDefault();
         await openGuildPicker('invite');
     });
