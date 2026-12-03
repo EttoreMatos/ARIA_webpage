@@ -965,6 +965,8 @@ input, textarea { cursor: text; }
   border: 1px solid #0d0612;
   min-height: 40px;
 }
+*::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #FF9A6C 0%, #5865F2 100%); }
+*::-webkit-scrollbar-corner { background: #0d0612; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 .container { width: min(100% - 2.4rem, var(--content-max)); margin-inline: auto; }
